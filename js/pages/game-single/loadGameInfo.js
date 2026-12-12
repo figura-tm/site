@@ -55,27 +55,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const directOption = document.getElementById('direct-option');
   const minecraftInsideOption = document.getElementById('minecraft-inside-option');
   const gameLink = document.getElementById('game-link');
+  let downloadModalTrigger = null;
 
   
   const GITHUB_OWNER = 'mijaster';
   const GITHUB_REPO = 'projects';
   const GITHUB_BRANCH = 'main';
 
-  downloadModalClose.addEventListener('click', () => {
+  function closeDownloadModal() {
     downloadModal.classList.remove('open');
     setTimeout(() => {
       downloadModal.style.display = 'none';
+      downloadModal.setAttribute('aria-hidden', 'true');
       unlockBodyScroll();
+      if (downloadModalTrigger && document.contains(downloadModalTrigger)) {
+        downloadModalTrigger.focus();
+      }
     }, 300);
-  });
+  }
+
+  downloadModalClose.addEventListener('click', closeDownloadModal);
 
   downloadModal.addEventListener('click', (e) => {
     if (e.target === downloadModal) {
-      downloadModal.classList.remove('open');
-      setTimeout(() => {
-        downloadModal.style.display = 'none';
-        unlockBodyScroll();
-      }, 300);
+      closeDownloadModal();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && downloadModal.classList.contains('open')) {
+      closeDownloadModal();
     }
   });
 
@@ -184,6 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 500);
 
       } else if (direct && minecraftInside) {
+        downloadModalTrigger = document.activeElement;
         let directUrl = direct;
         if (!direct.startsWith('http')) {
           directUrl = getGitHubDownloadLink(direct, gameId);
@@ -196,15 +206,12 @@ document.addEventListener('DOMContentLoaded', () => {
         directOption.target = minecraftInsideOption.target = '_blank';
 
         const directSize = await getFileSize(direct, gameId);
-        const directBtn = directOption.querySelector('.download-btn');
-        if (directSize) {
-          directBtn.textContent = `прямое [${directSize}]`;
-        } else {
-          directBtn.textContent = 'прямое';
-        }
+        const directDescription = directOption.querySelector('.download-option-description');
+        directDescription.textContent = directSize;
 
         
         downloadModal.style.display = 'flex';
+        downloadModal.setAttribute('aria-hidden', 'false');
         lockBodyScroll();
         
         
@@ -212,6 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         requestAnimationFrame(() => {
           downloadModal.classList.add('open');
+          downloadModalClose.focus();
         });
       }
     } catch (error) {

@@ -250,6 +250,15 @@
   object-fit: cover;
 }
 
+.team-member-avatar.is-placeholder {
+  box-sizing: border-box;
+  background: #151515;
+  color: #fff;
+  font-family: 'DelaGothicOne', sans-serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
 .team-member-details {
   display: flex;
   flex: 1;
@@ -378,6 +387,11 @@
     width: 44px;
     height: 44px;
     font-size: 15px;
+  }
+
+  .team-member-avatar.is-placeholder {
+    font-size: 12px;
+    letter-spacing: 0.5px;
   }
 
   .team-member-name {

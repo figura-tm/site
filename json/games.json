@@ -67,14 +67,10 @@
       "activities": [
         {
           "isFeature": false,
-          "date": "24.01.2025",
+          "date": "24.01.2026",
           "title": "v0.2 - «Живые краски»",
           "cover": "upd0.2.png",
           "blocks": [
-            {
-              "type": "text",
-              "content": "Обновление, содержащее множество исправлений и новых функций"
-            },
             {
               "type": "lable",
               "content": "Исправления:"
@@ -187,6 +183,16 @@
         "backgroundPath": "assets/pages/games/gray/background.png",
         "opacity": 1
       },
+      "trailers": [
+        {
+          "file": "s.mp4",
+          "preview": "s.png",
+          "title": "Gray - Gameplay Trailer",
+          "date": "2026-12-13",
+          "addToSinglePage": true,
+          "addToTrailersPage": false
+        }
+      ],
       "activities": [
         {
           "isFeature": true,
@@ -213,10 +219,6 @@
             {
               "type": "imgs",
               "content": ["2026-12-11_01.19.43.png", "2026-12-11_01.20.25.png"]
-            },
-            {
-              "type": "video",
-              "content": "video_2026-12-11_01-22-47.mp4"
             }
           ]
         }

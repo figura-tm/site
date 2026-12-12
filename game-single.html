@@ -74,7 +74,7 @@
     </div>
 
     <section class="trailers-section full-width" id="trailers-section" style="display: none;">
-      <h3 class="section-title">Трейлеры</h3>
+      <!-- <h3 class="section-title">Трейлеры</h3> -->
       <div id="featuredTrailersContainer"></div>
     </section>
 
@@ -100,22 +100,28 @@
 
   <footer id="footer-container"></footer>
 
-  <div class="download-modal no-select" id="download-modal">
-    <div class="download-modal-content">
-      <span class="download-modal-close" id="download-modal-close">&times;</span>
-      <h3>Выберите тип скачивания</h3>
+  <div class="download-modal no-select" id="download-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="download-modal-title">
+    <div class="download-modal-content" role="document">
+      <button class="download-modal-close" id="download-modal-close" type="button" aria-label="Закрыть">&times;</button>
+      <h3 id="download-modal-title">Выберите способ скачивания</h3>
       <div class="download-options">
         <a href="#" id="direct-option" class="download-option-link" target="_blank">
           <div class="download-option">
-            <img src="assets/images/logo_icon.svg" alt="" class="download-icon">
-            <span class="download-btn">прямое</span>
+            <i class="fa-solid fa-download download-icon download-icon-font" aria-hidden="true"></i>
+            <div class="download-option-copy">
+              <span class="download-btn">прямое</span>
+              <span class="download-option-description">Скачать файл напрямую</span>
+            </div>
           </div>
         </a>
 
         <a href="#" id="minecraft-inside-option" class="download-option-link" target="_blank">
           <div class="download-option">
             <img src="assets/images/minecraft-inside_icon.png" alt="" class="download-icon">
-            <span class="download-btn">minecraft-inside</span>
+            <div class="download-option-copy">
+              <span class="download-btn">minecraft-inside</span>
+              <span class="download-option-description">Открыть на Minecraft-inside</span>
+            </div>
           </div>
         </a>
       </div>

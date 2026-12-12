@@ -1,6 +1,6 @@
 <div class="no-select" id="video-player-container">
   <div class="video-modal" id="video-modal">
-    <span class="modal-close" id="video-modal-close">&times;</span>
+    <button class="modal-close" id="video-modal-close" type="button" aria-label="Закрыть видеоплеер">&times;</button>
     <button class="modal-nav prev-modal" id="prev-trailer" aria-label="Previous trailer">&lt;</button>
     <button class="modal-nav next-modal" id="next-trailer" aria-label="Next trailer">&gt;</button>
 
@@ -26,7 +26,7 @@
 
         <div class="controls-bottom">
           <div class="control-group left-group">
-            <button id="play-pause-btn" class="control-btn" aria-label="Play/Pause">
+            <button id="play-pause-btn" class="control-btn" type="button" aria-label="Воспроизвести">
               <i class="fas fa-play"></i>
             </button>
           </div>
@@ -41,13 +41,13 @@
 
           <div class="control-group right-group">
             <div class="volume-group">
-              <button id="mute-btn" class="control-btn" aria-label="Mute/Unmute">
+              <button id="mute-btn" class="control-btn" type="button" aria-label="Выключить звук">
                 <i class="fas fa-volume-up"></i>
               </button>
               <input type="range" id="volume-bar" class="volume-bar" value="1" min="0" max="1" step="0.01">
             </div>
-            <button id="fullscreen-btn" class="control-btn" aria-label="Fullscreen">
-              <i class="fas fa-expand"></i>
+            <button id="fullscreen-btn" class="control-btn" type="button" aria-label="Закрыть видео">
+              <i class="fas fa-times"></i>
             </button>
           </div>
         </div>

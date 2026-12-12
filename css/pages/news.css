@@ -1,14 +1,5 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 body {
-  font-family: 'Circle-Regular', sans-serif;
-  background: var(--bg-color);
-  color: var(--text-color);
-  margin-top: 50px;
+  margin-top: 80px;
 }
 
 .news-page {
@@ -22,9 +13,32 @@ body {
 }
 
 @media (max-width: 768px) {
+  .news-page {
+    margin-top: 24px;
+  }
+
+  body {
+    background:
+      radial-gradient(
+        ellipse 100% 240px at 50% 0%,
+        rgba(var(--game-poster-average-color), 0.3) 0%,
+        transparent 100%
+      ),
+      var(--bg-color);
+  }
+
+  .news-page,
   .news-featured-section {
+    background: transparent;
+  }
+
+  .news-featured-section {
+    padding-top: 18px;
     padding-bottom: 16px;
   }
 
+  .news-grid {
+    gap: 12px;
+  }
 }
 

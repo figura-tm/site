@@ -40,6 +40,21 @@ export function parseNewsDate(value) {
   return Date.parse(value);
 }
 
+export function getNewsDateKey(article) {
+  const timestamp = Number.isFinite(article.timestamp)
+    ? article.timestamp
+    : parseNewsDate(article.date);
+  if (!Number.isFinite(timestamp)) return null;
+  return new Date(timestamp).toISOString().slice(0, 10);
+}
+
+export function excludeSameDayArticles(websiteArticles, externalArticles) {
+  const websiteDates = new Set(
+    websiteArticles.map(getNewsDateKey).filter(Boolean)
+  );
+  return externalArticles.filter(article => !websiteDates.has(getNewsDateKey(article)));
+}
+
 export function formatNewsDate(article) {
   return formatDate(article, {
     day: 'numeric',

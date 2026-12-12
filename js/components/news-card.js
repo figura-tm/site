@@ -2,7 +2,7 @@ import { formatNewsCardDate } from './news-data.js';
 
 export function createNewsCard(article, { featured = false, onOpen } = {}) {
   const card = document.createElement('article');
-  card.className = `last-action-wrapper news-action-card${featured ? ' news-featured-card' : ''}`;
+  card.className = `no-select last-action-wrapper news-action-card${featured ? ' news-featured-card' : ''}`;
   card.tabIndex = 0;
   card.setAttribute('role', 'button');
   card.setAttribute('aria-label', `Открыть новость: ${article.title}`);
@@ -51,9 +51,15 @@ export function createNewsCard(article, { featured = false, onOpen } = {}) {
   actions.className = 'action-actions';
   const gameLink = document.createElement('a');
   gameLink.className = 'btn action-button';
-  gameLink.href = `game-single.html?id=${encodeURIComponent(article.gameId)}`;
+  if (article.type === 'telegram') {
+    gameLink.href = article.url;
+    gameLink.target = '_blank';
+    gameLink.rel = 'noopener noreferrer';
+  } else {
+    gameLink.href = `game-single.html?id=${encodeURIComponent(article.gameId)}`;
+  }
   const buttonText = document.createElement('span');
-  buttonText.textContent = 'К игре';
+  buttonText.textContent = article.type === 'telegram' ? 'В Telegram' : 'К игре';
   const arrow = document.createElement('i');
   arrow.className = 'fas fa-arrow-right';
   arrow.setAttribute('aria-hidden', 'true');

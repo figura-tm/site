@@ -27,6 +27,7 @@ class VideoPlayer {
     this.currentVideoTitle = '';
     this.currentPoster = '';
     this.isTrailersPage = window.location.pathname.endsWith('/trailers.html');
+    this.ignoreVideoClickUntil = 0;
 
     this.hideControlsTimeout = null;
 
@@ -90,23 +91,35 @@ class VideoPlayer {
 
     
     this.video.addEventListener('click', () => {
-      this.togglePlay();
+      if (Date.now() < this.ignoreVideoClickUntil) {
+        this.ignoreVideoClickUntil = 0;
+        return;
+      }
+      this.handleVideoClick();
     });
-    
-    this.video.addEventListener('touchend', (e) => {
-      e.stopPropagation();
-    }, { passive: true });
+
+    if (this.videoContainer) {
+      this.videoContainer.addEventListener('touchend', (e) => {
+        if (!this.isMobileDevice() || !this.isFullscreen() || e.changedTouches.length !== 1) return;
+        if (this.endOverlay && this.endOverlay.contains(e.target)) return;
+        e.preventDefault();
+        this.ignoreVideoClickUntil = Date.now() + 750;
+        this.handleVideoClick();
+      }, { passive: false });
+    }
     this.playPauseBtn.addEventListener('click', () => this.togglePlay());
 
     this.video.addEventListener('play', () => {
       this.hideEndOverlay();
       this.playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+      this.playPauseBtn.setAttribute('aria-label', 'Пауза');
       if (this.videoContainer) this.videoContainer.classList.remove('paused');
       this.showControls();
     });
 
     this.video.addEventListener('pause', () => {
       this.playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+      this.playPauseBtn.setAttribute('aria-label', 'Воспроизвести');
       if (this.videoContainer && !this.video.ended) this.videoContainer.classList.add('paused');
       this.showControls();
       if (this.fullscreenContainer) {
@@ -155,12 +168,20 @@ class VideoPlayer {
     });
 
     this.fullscreenBtn.addEventListener('click', () => {
-      this.toggleFullscreen();
+      if (this.isMobileDevice()) {
+        this.close();
+      } else {
+        this.toggleFullscreen();
+      }
     });
 
     document.addEventListener('mousemove', (e) => this.handleMouseMove(e));
-    document.addEventListener('touchstart', (e) => this.handleMouseMove(e), { passive: true });
-    document.addEventListener('touchmove', (e) => this.handleMouseMove(e), { passive: true });
+    const handleTouchActivity = (e) => {
+      if (this.videoContainer && this.videoContainer.contains(e.target)) return;
+      this.handleMouseMove(e);
+    };
+    document.addEventListener('touchstart', handleTouchActivity, { passive: true });
+    document.addEventListener('touchmove', handleTouchActivity, { passive: true });
     document.addEventListener('keydown', (e) => this.handleKeydown(e));
 
     if (this.endOverlayButton) {
@@ -182,28 +203,12 @@ class VideoPlayer {
     this.video.volume = 1;
     this.volumeBar.style.setProperty('--volume-progress', '100');
 
-    
-    this.applyMobileControlVisibility();
-
-  }
-
-  applyMobileControlVisibility() {
-    try {
-      if (this.isMobileDevice()) {
-        if (this.playPauseBtn) this.playPauseBtn.style.display = 'none';
-        if (this.fullscreenBtn) this.fullscreenBtn.style.display = 'none';
-      } else {
-        if (this.playPauseBtn) this.playPauseBtn.style.display = '';
-        if (this.fullscreenBtn) this.fullscreenBtn.style.display = '';
-      }
-    } catch (e) {
-      
-    }
   }
 
   updateMuteIcon() {
     const icon = this.video.muted ? 'fa-volume-mute' : 'fa-volume-up';
     this.muteBtn.innerHTML = `<i class="fas ${icon}"></i>`;
+    this.muteBtn.setAttribute('aria-label', this.video.muted ? 'Включить звук' : 'Выключить звук');
   }
 
   handleMouseMove(e) {
@@ -246,12 +251,17 @@ class VideoPlayer {
     if (isFullscreen) {
       this.hideControlsTimeout = setTimeout(() => {
         if (!this.video.paused) {
-          this.controls.classList.add('hidden');
-          if (this.fullscreenContainer) this.fullscreenContainer.classList.remove('controls-visible');
-          this.fullscreenContainer.classList.add('hide-cursor');
+          this.hideControls();
         }
-      }, 2000);
+      }, 3500);
     }
+  }
+
+  hideControls() {
+    this.clearHideTimeout();
+    this.controls.classList.add('hidden');
+    this.fullscreenContainer.classList.remove('controls-visible');
+    this.fullscreenContainer.classList.add('hide-cursor');
   }
 
   clearHideTimeout() {
@@ -310,6 +320,26 @@ class VideoPlayer {
     this.showControls();
   }
 
+  handleVideoClick() {
+    if (!this.isMobileDevice() || !this.isFullscreen()) {
+      this.togglePlay();
+      return;
+    }
+
+    if (this.video.paused) {
+      this.togglePlay();
+      return;
+    }
+
+    const controlsVisible = this.fullscreenContainer.classList.contains('controls-visible') &&
+      !this.controls.classList.contains('hidden');
+    if (controlsVisible) {
+      this.hideControls();
+    } else {
+      this.showControls();
+    }
+  }
+
   formatTime(seconds) {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
@@ -366,6 +396,8 @@ class VideoPlayer {
   }
 
   handleMobileFullscreenFallback(enable) {
+    this.modal.classList.toggle('mobile-player', enable && this.isMobileDevice());
+
     if (enable) {
       this.fullscreenContainer.classList.add('mobile-fullscreen');
       document.body.style.overflow = 'hidden';
@@ -408,12 +440,17 @@ class VideoPlayer {
 
   onFullscreenChange() {
     const isFullscreen = this.isFullscreen();
-    const icon = isFullscreen ? 'fa-compress' : 'fa-expand';
+    const isMobile = this.isMobileDevice();
+    const icon = isMobile ? 'fa-times' : isFullscreen ? 'fa-compress' : 'fa-expand';
     this.fullscreenBtn.innerHTML = `<i class="fas ${icon}"></i>`;
+    const fullscreenLabel = isMobile
+      ? 'Закрыть видео'
+      : isFullscreen
+        ? 'Выйти из полноэкранного режима'
+        : 'На весь экран';
+    this.fullscreenBtn.setAttribute('aria-label', fullscreenLabel);
     this.showControls();
     this.handleOrientation();
-    
-    this.applyMobileControlVisibility();
     this.updateMobileRotation();
   }
 
@@ -461,8 +498,6 @@ class VideoPlayer {
       this.hideRotateHint();
     }
 
-    
-    this.applyMobileControlVisibility();
   }
 
   showRotateHint() {
@@ -527,13 +562,23 @@ class VideoPlayer {
     };
 
     this.playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+    this.playPauseBtn.setAttribute('aria-label', 'Воспроизвести');
     this.showControls();
     this.handleOrientation();
   }
 
   close() {
-    if (document.exitFullscreen) document.exitFullscreen();
-    if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    const exitFullscreen = document.exitFullscreen || document.webkitExitFullscreen;
+    if ((document.fullscreenElement || document.webkitFullscreenElement) && exitFullscreen) {
+      try {
+        const result = exitFullscreen.call(document);
+        if (result && typeof result.catch === 'function') {
+          result.catch(error => console.warn('Fullscreen exit failed.', error));
+        }
+      } catch (error) {
+        console.warn('Fullscreen exit failed.', error);
+      }
+    }
 
     this.handleMobileFullscreenFallback(false);
     this.exitLandscape();
@@ -633,7 +678,9 @@ class VideoPlayer {
         break;
 
       case 'Escape':
-        if (this.isFullscreen()) {
+        if (this.isMobileDevice()) {
+          this.close();
+        } else if (this.isFullscreen()) {
           
           this.showControls();
           if (this.fullscreenContainer) {

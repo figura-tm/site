@@ -1,6 +1,7 @@
 import { createNewsCard } from '../../components/news-card.js';
-import { getGameNews } from '../../components/news-data.js';
+import { excludeSameDayArticles, getGameNews } from '../../components/news-data.js';
 import { renderNewsPost } from '../../components/news-post.js';
+import { loadTelegramNews } from '../../components/telegram-news.js';
 
 document.addEventListener('DOMContentLoaded', initializeNews);
 
@@ -14,28 +15,41 @@ async function initializeNews() {
   let closeTimer = null;
   let previousFocus = null;
 
-  try {
-    const gamesData = await fetchJson('json/games.json');
-    const articles = getGameNews(gamesData.projects || {})
-      .filter(article => Number.isFinite(article.timestamp))
-      .sort((a, b) => b.timestamp - a.timestamp);
-
-    if (articles.length === 0) {
-      featuredContainer.textContent = 'Пока нет новостей.';
-      return;
-    }
-
-    featuredContainer.appendChild(createNewsCard(articles[0], {
-      featured: true,
-      onOpen: openArticle
-    }));
-    articles.slice(1).forEach(article => {
-      newsContainer.appendChild(createNewsCard(article, { onOpen: openArticle }));
-    });
-  } catch (error) {
-    console.error('Ошибка загрузки новостей:', error);
+  const [gamesResult, telegramResult] = await Promise.allSettled([
+    fetchJson('json/games.json'),
+    loadTelegramNews()
+  ]);
+  if (gamesResult.status === 'rejected') {
+    console.error('Ошибка загрузки новостей:', gamesResult.reason);
     featuredContainer.textContent = 'Не удалось загрузить новости. Попробуйте обновить страницу.';
+    return;
   }
+
+  const websiteArticles = getGameNews(gamesResult.value.projects || {})
+    .filter(article => Number.isFinite(article.timestamp));
+  let telegramArticles = [];
+  if (telegramResult.status === 'fulfilled') {
+    telegramArticles = excludeSameDayArticles(websiteArticles, telegramResult.value);
+  } else {
+    console.error('Ошибка загрузки новостей из Telegram:', telegramResult.reason);
+  }
+
+  const articles = [...websiteArticles, ...telegramArticles]
+    .filter(article => Number.isFinite(article.timestamp))
+    .sort((a, b) => b.timestamp - a.timestamp);
+
+  if (articles.length === 0) {
+    featuredContainer.textContent = 'Пока нет новостей.';
+    return;
+  }
+
+  featuredContainer.appendChild(createNewsCard(articles[0], {
+    featured: true,
+    onOpen: openArticle
+  }));
+  articles.slice(1).forEach(article => {
+    newsContainer.appendChild(createNewsCard(article, { onOpen: openArticle }));
+  });
 
   function openArticle(article, trigger) {
     if (closeTimer) {

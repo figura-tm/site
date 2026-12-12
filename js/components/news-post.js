@@ -33,7 +33,12 @@ export function renderNewsPost(article, container, { showSource = true } = {}) {
   cover.appendChild(overlay);
   container.appendChild(cover);
 
-  (article.blocks || []).forEach(block => renderBlock(block, article.gameId, article.title, container));
+  (article.blocks || []).forEach(block => renderBlock(
+    block,
+    article.gameId,
+    article.title,
+    container
+  ));
 }
 
 function renderBlock(block, gameId, title, container) {
@@ -369,7 +374,7 @@ function formatTime(seconds) {
 }
 
 function appendFormattedText(element, value) {
-  const pattern = /\*\*!\[([^\],]+),\s*(https?:\/\/[^\s\]]+)\]\*\*|!\[([^\],]+),\s*(https?:\/\/[^\s\]]+)\]|\*\*([\s\S]+?)\*\*|\*([^*\n]+)\*|(https?:\/\/[^\s]+)/g;
+  const pattern = /\*\*!\[([\s\S]+?),\s*(https?:\/\/[^\s\]]+)\]\*\*|!\[([\s\S]+?),\s*(https?:\/\/[^\s\]]+)\]|\*\*([\s\S]+?)\*\*|\*([^*\n]+)\*|(https?:\/\/[^\s]+)/g;
   let cursor = 0;
   let match;
 
@@ -387,7 +392,7 @@ function appendFormattedText(element, value) {
       const emphasis = document.createElement('em');
       emphasis.textContent = match[6];
       element.appendChild(emphasis);
-    } else {
+    } else if (match[7]) {
       appendLinkOrText(element, match[7], match[7]);
     }
     cursor = pattern.lastIndex;

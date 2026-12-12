@@ -101,15 +101,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const avatar = document.createElement('div');
             avatar.className = 'team-member-avatar';
-            const initials = member.name.trim().charAt(0).toUpperCase();
+            const avatarFallbacks = getMemberAvatarFallbacks(member);
+            const initials = member.name.trim()
+              .split(/[\s_-]+/)
+              .filter(Boolean)
+              .slice(0, 2)
+              .map(part => part.charAt(0).toUpperCase())
+              .join('');
+            let avatarFallbackIndex = 0;
 
             const image = document.createElement('img');
             image.src = `assets/pages/devs/${devId}/imgs/screens/members/${encodeURIComponent(member.name.trim())}.png`;
             image.alt = '';
             image.onerror = () => {
+              if (avatarFallbackIndex < avatarFallbacks.length) {
+                image.src = avatarFallbacks[avatarFallbackIndex++];
+                return;
+              }
+
               image.remove();
-              avatar.textContent = initials;
               avatar.classList.add('is-placeholder');
+              avatar.textContent = initials;
             };
             avatar.appendChild(image);
 
@@ -213,5 +225,53 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch {
       return { iconClass: 'fas fa-link', label: 'Сайт' };
     }
+  }
+
+  function getMemberAvatarFallbacks(member) {
+    const contacts = Array.isArray(member.contacts)
+      ? member.contacts.filter(contact => typeof contact === 'string' && contact.trim())
+      : [];
+    const getHandle = (link, platform) => {
+      try {
+        const url = new URL(link);
+        const hostname = url.hostname.replace(/^www\./, '');
+        const path = url.pathname.split('/').filter(Boolean);
+
+        if (platform === 'telegram' && (hostname === 't.me' || hostname === 'telegram.me')) {
+          const handle = path[0] === 's' ? path[1] : path[0];
+          return handle && !handle.startsWith('+') && handle !== 'joinchat' ? handle : '';
+        }
+
+        if (platform === 'youtube' && (hostname === 'youtube.com' || hostname === 'm.youtube.com')) {
+          if (['watch', 'shorts', 'playlist', 'live', 'embed'].includes(path[0])) {
+            return '';
+          }
+          const handle = path[0] === 'channel' || path[0] === 'c' || path[0] === 'user'
+            ? path[1]
+            : path[0];
+          return handle ? handle.replace(/^@/, '') : '';
+        }
+      } catch {
+        return '';
+      }
+
+      return '';
+    };
+    const telegramLink = contacts.find(link => getHandle(link, 'telegram'));
+    const youtubeLink = contacts.find(link => getHandle(link, 'youtube'));
+    const fallbacks = [];
+
+    if (telegramLink) {
+      const telegramHandle = encodeURIComponent(getHandle(telegramLink, 'telegram'));
+      fallbacks.push(`https://t.me/i/userpic/320/${telegramHandle}.jpg`);
+    }
+    if (youtubeLink) {
+      if (typeof member.youtubeAvatar === 'string' && member.youtubeAvatar.startsWith('https://')) {
+        fallbacks.push(member.youtubeAvatar);
+      }
+      fallbacks.push(`https://unavatar.io/youtube/${encodeURIComponent(getHandle(youtubeLink, 'youtube'))}`);
+    }
+
+    return fallbacks;
   }
 });
