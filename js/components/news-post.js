@@ -374,6 +374,8 @@ function renderVideo(block, videoUrl, gameId, title, gameName, wrapper) {
   preview.preload = 'metadata';
   preview.muted = true;
   preview.playsInline = true;
+  const posterUrl = getBlockMediaUrl(block.poster, block.mediaUrls, gameId);
+  if (posterUrl) preview.poster = posterUrl;
   preview.setAttribute('aria-hidden', 'true');
   preview.tabIndex = -1;
   preview.addEventListener('loadedmetadata', () => {
@@ -405,7 +407,7 @@ function renderVideo(block, videoUrl, gameId, title, gameName, wrapper) {
       return;
     }
     videoPlayer.ready.then(playerInstance => {
-      playerInstance.play(videoUrl, '', title, gameId, false, gameName || '');
+      playerInstance.play(videoUrl, posterUrl || '', title, gameId, false, gameName || '');
     }).catch(error => {
       console.error('Не удалось открыть видео в общем видеоплеере:', error);
     });

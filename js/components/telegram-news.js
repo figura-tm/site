@@ -31,12 +31,14 @@ function createTelegramArticle(item) {
     ? item.content
     : typeof item.description === 'string' ? item.description : '';
   const parsedContent = parseTelegramContent(content, url);
-  if (isNoisePost(parsedContent.preview)) return null;
+  const containsVideo = parsedContent.blocks.some(block => block.type === 'video');
+  if (isNoisePost(parsedContent.preview) && !containsVideo) return null;
 
   const title = createTitle(item.title, parsedContent.preview, parsedContent.premiumEmoji);
   const blocks = removeTitleFromBlocks(parsedContent.blocks, title);
   const image = getSafeHttpsUrl(item.thumbnail) ||
     parsedContent.images[0] ||
+    parsedContent.videoPoster ||
     'assets/images/default_cover.png';
   const galleryImages = parsedContent.images.filter(source => source !== image);
 
@@ -68,7 +70,7 @@ function createTelegramArticle(item) {
 function createTitle(rawTitle, preview, premiumEmoji) {
   const title = typeof rawTitle === 'string'
     ? removePremiumEmojiFallbacks(rawTitle, premiumEmoji)
-      .replace(/^(?:🖼|📷|📸|🎥|🎞️?|🔗)\s*/u, '')
+      .replace(/^(?:🖼|📷|📸|🎥|🎬|🎞️?|🔗)\s*/u, '')
       .replace(/(?:\.{3}|…)\s*$/, '')
     : '';
   const text = title || preview || 'Пост из Telegram';
@@ -102,6 +104,7 @@ function removeTitleFromBlocks(blocks, title) {
 
 function getBlocksPreview(blocks) {
   return blocks.flatMap(block => {
+    if (block.type === 'video') return [];
     if (typeof block.content === 'string') return [block.content];
     if (Array.isArray(block.content)) return block.content;
     return [];
@@ -139,7 +142,11 @@ function parseTelegramContent(html, postUrl) {
   const images = Array.from(document.querySelectorAll('img'))
     .map(image => getSafeHttpsUrl(image.getAttribute('src')))
     .filter(Boolean);
+  const videoPoster = Array.from(document.querySelectorAll('video'))
+    .map(video => getSafeHttpsUrl(video.getAttribute('poster')))
+    .find(Boolean) || null;
   const preview = blocks.flatMap(block => {
+    if (block.type === 'video') return [];
     if (typeof block.content === 'string') return [block.content];
     if (Array.isArray(block.content)) return block.content;
     return [];
@@ -151,6 +158,7 @@ function parseTelegramContent(html, postUrl) {
   return {
     blocks,
     images,
+    videoPoster,
     preview,
     premiumEmoji
   };
@@ -193,6 +201,22 @@ function parseBlocks(parent, postUrl) {
 
     const tag = node.tagName.toLowerCase();
     if (tag === 'img') return;
+
+    if (tag === 'video') {
+      flushInlineText();
+      const source = getSafeHttpsUrl(node.getAttribute('src')) ||
+        getSafeHttpsUrl(node.querySelector('source[src]')?.getAttribute('src'));
+      if (source) {
+        const poster = getSafeHttpsUrl(node.getAttribute('poster'));
+        blocks.push({
+          type: 'video',
+          content: source,
+          mediaUrls: true,
+          ...(poster ? { poster } : {})
+        });
+      }
+      return;
+    }
 
     if (tag === 'blockquote') {
       flushInlineText();
