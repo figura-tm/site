@@ -69,6 +69,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!currentAudio.duration) return;
         const progress = (currentAudio.currentTime / currentAudio.duration) * 100;
         miniPlayerSeek.value = isNaN(progress) ? 0 : progress;
+        miniPlayerSeek.style.setProperty('--track-progress', `${miniPlayerSeek.value}%`);
         miniPlayerCurrentTime.textContent = formatTime(currentAudio.currentTime);
         miniPlayerDurationTime.textContent = formatTime(currentAudio.duration);
     };
@@ -156,6 +157,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (!currentAudio.duration) return;
             const value = (currentAudio.currentTime / currentAudio.duration) * 100;
             seekBar.value = value;
+            seekBar.style.setProperty('--track-progress', `${value}%`);
             currentTimeEl.textContent = formatTime(currentAudio.currentTime);
             updateMiniPlayer();
         };
@@ -210,7 +212,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <p class="playlist-duration">загрузка...</p>
                 </div>
                 <div class="playlist-toggle">
-                    <i class="fa-solid fa-chevron-down"></i>
+                    <i class="fa-solid fa-caret-down"></i>
                 </div>
             </div>
             <div class="playlist-tracks">
@@ -284,6 +286,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     if (!currentAudio.duration) return;
                     const time = (seekBar.value / 100) * currentAudio.duration;
                     currentAudio.currentTime = time;
+                    seekBar.style.setProperty('--track-progress', `${seekBar.value}%`);
                 });
 
                 li.addEventListener('click', () => {
@@ -315,7 +318,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 requestAnimationFrame(() => {
                     tracks.style.height = '0';
                 });
-                icon.className = 'fa-solid fa-chevron-down';
+                icon.classList.remove('is-open');
 
                 if (currentTrackElement && currentTrackElement.closest('.playlist-tracks') === tracks) {
                     currentAudio.pause();
@@ -341,7 +344,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     const height = tracks.scrollHeight + 'px';
                     tracks.style.height = height;
                 });
-                icon.className = 'fa-solid fa-chevron-up';
+                icon.classList.add('is-open');
             }
 
             tracks.addEventListener('transitionend', () => {
@@ -369,6 +372,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         isSeeking = false;
         const time = (miniPlayerSeek.value / 100) * currentAudio.duration;
         currentAudio.currentTime = time;
+        miniPlayerSeek.style.setProperty('--track-progress', `${miniPlayerSeek.value}%`);
     });
 
     miniPlayerSeek.addEventListener('input', () => {
@@ -376,6 +380,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const time = (miniPlayerSeek.value / 100) * currentAudio.duration;
             currentAudio.currentTime = time;
         }
+        miniPlayerSeek.style.setProperty('--track-progress', `${miniPlayerSeek.value}%`);
     });
 
     miniPlayerClose.addEventListener('click', () => {

@@ -1,4 +1,4 @@
-export function getGameNews(projects) {
+﻿export function getGameNews(projects) {
   return Object.entries(projects).flatMap(([gameId, game]) => {
     if (!game.visible || !Array.isArray(game.activities)) return [];
 
@@ -6,9 +6,9 @@ export function getGameNews(projects) {
       const blocks = Array.isArray(activity.blocks) ? activity.blocks : [];
       const images = blocks
         .filter(block => block && block.type === 'imgs' && Array.isArray(block.content))
-        .flatMap(block => block.content.map(file => `assets/pages/games/${gameId}/imgs/screens/${file}`));
+        .flatMap(block => block.content.map(file => `assets/pages/games/${gameId}/news/${file}`));
       const image = activity.cover
-        ? `assets/pages/games/${gameId}/imgs/${activity.cover}`
+        ? `assets/pages/games/${gameId}/news/${activity.cover}`
         : images[0] || 'assets/images/default_cover.png';
 
       return {
@@ -92,3 +92,4 @@ function getNewsPreview(blocks) {
   if (text.length <= 180) return text;
   return `${text.slice(0, 180).replace(/\s+$/, '')}...`;
 }
+

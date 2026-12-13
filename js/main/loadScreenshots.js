@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', async () => {
+﻿document.addEventListener('DOMContentLoaded', async () => {
   const urlParams = new URLSearchParams(window.location.search);
   const id = urlParams.get('id');
 
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       screenshots = game.screens
         .filter(screen => typeof screen === 'string' && screen.trim())
-        .map(screen => `assets/pages/games/${id}/imgs/screens/${screen}`);
+        .map(screen => `assets/pages/games/${id}/screenshots/${screen}`);
     } else {
       const devsResponse = await fetch('json/devs.json');
       if (!devsResponse.ok) throw new Error(`Failed to load developers: ${devsResponse.status}`);
@@ -49,14 +49,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       const configuredScreens = Array.isArray(devs[id]?.screens)
         ? devs[id].screens
           .filter(screen => typeof screen === 'string' && screen.trim())
-          .map(screen => `assets/pages/devs/${id}/imgs/screens/${screen}`)
+          .map(screen => `assets/pages/devs/${id}/screenshots/${screen}`)
         : [];
       const configuredScreenSet = new Set(configuredScreens);
       const gameScreens = Object.entries(projects)
         .filter(([, game]) => Array.isArray(game.dev) && game.dev.includes(id))
         .flatMap(([gameId, game]) => (Array.isArray(game.screens) ? game.screens : [])
           .filter(screen => typeof screen === 'string' && screen.trim())
-          .map(screen => `assets/pages/games/${gameId}/imgs/screens/${screen}`))
+          .map(screen => `assets/pages/games/${gameId}/screenshots/${screen}`))
         .filter(screen => !configuredScreenSet.has(screen));
 
       const randomGameScreens = [...new Set(gameScreens)];
@@ -78,8 +78,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       item.className = 'screenshot-item';
       item.setAttribute('role', 'button');
       item.setAttribute('tabindex', '0');
-      item.setAttribute('aria-label', `Открыть скриншот ${index + 1} из ${screenshots.length}`);
-      item.innerHTML = `<img src="${src}" alt="Скриншот игры" loading="lazy">`;
+      item.setAttribute('aria-label', `РћС‚РєСЂС‹С‚СЊ СЃРєСЂРёРЅС€РѕС‚ ${index + 1} РёР· ${screenshots.length}`);
+      item.innerHTML = `<img src="${src}" alt="РЎРєСЂРёРЅС€РѕС‚ РёРіСЂС‹" loading="lazy">`;
       item.addEventListener('click', () => openModal(src, item));
       item.addEventListener('keydown', event => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       modalTrigger = trigger || null;
 
       modalImg.src = screenshots[currentModalIndex];
-      modalImg.alt = `Скриншот ${currentModalIndex + 1} из ${screenshots.length}`;
+      modalImg.alt = `РЎРєСЂРёРЅС€РѕС‚ ${currentModalIndex + 1} РёР· ${screenshots.length}`;
       lockBodyScroll();
       modal.classList.remove('closing');
       modal.classList.add('opening');
@@ -133,14 +133,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (counter) counter.textContent = `${currentModalIndex + 1} / ${screenshots.length}`;
 
-      if (modalSlider.children.length === 0) {
+      const galleryKey = screenshots.join('\n');
+      if (modalSlider.dataset.galleryKey !== galleryKey) {
+        modalSlider.replaceChildren();
+        modalSlider.dataset.galleryKey = galleryKey;
+
         screenshots.forEach((imgSrc, i) => {
           const item = document.createElement('div');
           item.className = 'modal-screenshot-item';
           item.setAttribute('role', 'button');
           item.setAttribute('tabindex', '0');
-          item.setAttribute('aria-label', `Показать скриншот ${i + 1}`);
-          item.innerHTML = `<img src="${imgSrc}" alt="Превью ${i + 1}" loading="lazy">`;
+          item.setAttribute('aria-label', `РџРѕРєР°Р·Р°С‚СЊ СЃРєСЂРёРЅС€РѕС‚ ${i + 1}`);
+          item.innerHTML = `<img src="${imgSrc}" alt="РџСЂРµРІСЊСЋ ${i + 1}" loading="lazy">`;
 
           item.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -171,7 +175,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       modalImg.style.opacity = 0;
       setTimeout(() => {
         modalImg.src = screenshots[currentModalIndex];
-        modalImg.alt = `Скриншот ${currentModalIndex + 1} из ${screenshots.length}`;
+        modalImg.alt = `РЎРєСЂРёРЅС€РѕС‚ ${currentModalIndex + 1} РёР· ${screenshots.length}`;
         modalImg.onload = () => modalImg.style.opacity = 1;
         if (modalImg.complete) modalImg.style.opacity = 1;
 
@@ -192,14 +196,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       const items = modalSlider.querySelectorAll('.modal-screenshot-item');
       if (!items[currentModalIndex]) return;
       const activeItem = items[currentModalIndex];
-      const containerWidth = modalSlider.clientWidth;
-      const itemWidth = activeItem.offsetWidth;
-      const itemLeft = activeItem.offsetLeft;
-      const scrollLeft = Math.min(
-        Math.max(itemLeft - (containerWidth - itemWidth) / 2, 0),
-        modalSlider.scrollWidth - containerWidth
-      );
-      modalSlider.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+      const containerRect = modalSlider.getBoundingClientRect();
+      const itemRect = activeItem.getBoundingClientRect();
+      const centeredScrollLeft = modalSlider.scrollLeft +
+        itemRect.left + itemRect.width / 2 -
+        (containerRect.left + containerRect.width / 2);
+      const maxScrollLeft = modalSlider.scrollWidth - modalSlider.clientWidth;
+      modalSlider.scrollTo({
+        left: Math.min(Math.max(centeredScrollLeft, 0), maxScrollLeft),
+        behavior: 'smooth'
+      });
     };
 
     const closeModal = () => {
@@ -303,3 +309,4 @@ function unlockBodyScroll() {
   document.body.style.width = '';
   window.scrollTo(0, _ss_lockY || 0);
 }
+

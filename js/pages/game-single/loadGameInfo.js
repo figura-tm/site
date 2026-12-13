@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+﻿document.addEventListener('DOMContentLoaded', () => {
   async function applyPosterGradient(posterPath) {
     try {
       const image = new Image();
@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
         devLink.classList.add('dev-link');
 
         const logo = document.createElement('img');
-        logo.src = `assets/pages/devs/${devId}/${dev.logo}`;
+        logo.src = `assets/pages/devs/${devId}/logos/${dev.logo}`;
         logo.alt = dev.name;
         logo.classList.add('dev-logo');
         logo.onerror = () => (logo.style.display = 'none');
@@ -328,12 +328,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const downloadLinks = game.downloadLinks || {};
 
           if (!game.downloadable || (!downloadLinks.direct && !downloadLinks["minecraft-inside"])) {
+            gameLink.hidden = false;
             gameLink.textContent = 'недоступно';
             gameLink.removeAttribute('href');
             gameLink.removeAttribute('target');
             gameLink.classList.add('disabled-link');
             gameLink.onclick = e => e.preventDefault();
           } else {
+            gameLink.hidden = false;
             gameLink.href = '#';
             gameLink.setAttribute('target', '_self');
 

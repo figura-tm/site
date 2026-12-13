@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', async () => {
+﻿document.addEventListener('DOMContentLoaded', async () => {
   const urlParams = new URLSearchParams(window.location.search);
   const devId = urlParams.get('id');
 
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (dev.banner.endsWith('.mp4')) {
       card.innerHTML = `
         <video class="trailer-preview" muted loop>
-          <source src="assets/pages/devs/${devId}/${dev.banner}" type="video/mp4">
+          <source src="assets/pages/devs/${devId}/banners/${dev.banner}" type="video/mp4">
         </video>
         <div class="trailer-play-button">
           <i class="fas fa-play"></i>
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       `;
     } else {
       card.innerHTML = `
-        <img class="trailer-preview" src="assets/pages/devs/${devId}/${dev.banner}" alt="Баннер">
+        <img class="trailer-preview" src="assets/pages/devs/${devId}/banners/${dev.banner}" alt="Баннер">
       `;
     }
 

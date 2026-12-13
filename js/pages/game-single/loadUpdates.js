@@ -81,11 +81,15 @@ async function initializeGameNews() {
     modal.setAttribute('aria-hidden', 'false');
     modal.classList.remove('closing');
     modal.classList.add('opening');
+    modalContent.scrollTop = 0;
     modalClose.focus();
   }
 
   function closeModal() {
     if (!modal.classList.contains('opening')) return;
+    if (window.videoPlayer?.modal?.classList.contains('active')) {
+      window.videoPlayer.close();
+    }
     modal.classList.remove('opening');
     modal.classList.add('closing');
     closeTimer = setTimeout(() => {

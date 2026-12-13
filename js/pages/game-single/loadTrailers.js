@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', async () => {
+﻿document.addEventListener('DOMContentLoaded', async () => {
   const gameId = getGameIdFromURL();
   if (!gameId) return;
 
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       trailerCard.className = 'trailer-card';
 
       const previewImg = document.createElement('img');
-      previewImg.src = `assets/pages/games/${gameId}/imgs/previews/${trailer.preview}`;
+      previewImg.src = `assets/pages/games/${gameId}/previews/${trailer.preview}`;
       previewImg.alt = 'Превью трейлера';
       previewImg.className = 'trailer-preview';
       previewImg.loading = 'lazy';

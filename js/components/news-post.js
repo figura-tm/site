@@ -1,6 +1,10 @@
-import { formatNewsCardDate } from './news-data.js';
+﻿import { formatNewsCardDate } from './news-data.js';
+
+const activeGalleryCleanups = new Set();
 
 export function renderNewsPost(article, container, { showSource = true } = {}) {
+  activeGalleryCleanups.forEach(cleanup => cleanup(false));
+  activeGalleryCleanups.clear();
   container.querySelectorAll('video').forEach(video => video.pause());
   container.replaceChildren();
 
@@ -37,11 +41,12 @@ export function renderNewsPost(article, container, { showSource = true } = {}) {
     block,
     article.gameId,
     article.title,
+    article.gameName,
     container
   ));
 }
 
-function renderBlock(block, gameId, title, container) {
+function renderBlock(block, gameId, title, gameName, container) {
   if (!block || typeof block !== 'object') return;
 
   const wrapper = document.createElement('div');
@@ -50,7 +55,7 @@ function renderBlock(block, gameId, title, container) {
   if (block.type === 'imgs' && Array.isArray(block.content)) {
     const images = block.mediaUrls
       ? block.content
-      : block.content.map(file => `assets/pages/games/${gameId}/imgs/screens/${file}`);
+      : block.content.map(file => `assets/pages/games/${gameId}/news/${file}`);
     renderImageGallery(images, title, container);
     return;
   }
@@ -58,7 +63,7 @@ function renderBlock(block, gameId, title, container) {
   if (block.type === 'video' && typeof block.content === 'string') {
     const videoUrl = getBlockMediaUrl(block.content, block.mediaUrls, gameId);
     if (!videoUrl) return;
-    renderVideo(block, videoUrl, gameId, wrapper);
+    renderVideo(block, videoUrl, gameId, title, gameName, wrapper);
     container.appendChild(wrapper);
     return;
   }
@@ -111,48 +116,90 @@ function renderImageGallery(images, title, container) {
   const block = document.createElement('div');
   block.className = 'update-block update-imgs';
   const gallery = document.createElement('div');
-  gallery.className = 'update-gallery';
+  gallery.className = 'screenshots-section full-width news-image-gallery';
+  const sliderContainer = document.createElement('div');
+  sliderContainer.className = 'screenshots-slider-container full';
   const slider = document.createElement('div');
-  slider.className = 'update-gallery-slider';
-  const item = document.createElement('div');
-  item.className = 'gallery-item current-item';
-  const image = document.createElement('img');
-  image.alt = `${title} — изображение 1`;
-  setImageSource(image, safeImages[0]);
-  item.appendChild(image);
-  slider.appendChild(item);
+  slider.className = 'screenshots-slider';
+  const canOpenLightbox = safeImages.length > 1;
+  const lightbox = canOpenLightbox ? createImageLightbox(safeImages, title) : null;
+  const previous = createGalleryButton('slider-btn prev-btn', 'Предыдущее изображение', 'fa-caret-left');
+  const next = createGalleryButton('slider-btn next-btn', 'Следующее изображение', 'fa-caret-right');
 
-  const previous = createGalleryButton('prev-gallery', 'Предыдущее изображение', 'fa-caret-left');
-  const next = createGalleryButton('next-gallery', 'Следующее изображение', 'fa-caret-right');
+  safeImages.forEach((src, index) => {
+    const item = document.createElement('div');
+    item.className = 'screenshot-item';
+    item.classList.toggle('is-static', !canOpenLightbox);
 
-  let currentIndex = 0;
-  let animationTimer = null;
-  const showImage = direction => {
-    if (safeImages.length < 2) return;
-    currentIndex = (currentIndex + direction + safeImages.length) % safeImages.length;
-    slider.classList.add('animating');
-    if (animationTimer) clearTimeout(animationTimer);
-    animationTimer = setTimeout(() => {
-      setImageSource(image, safeImages[currentIndex]);
-      image.alt = `${title} — изображение ${currentIndex + 1}`;
-      slider.classList.remove('animating');
-    }, 150);
+    const image = document.createElement('img');
+    image.alt = `${title} — изображение ${index + 1}`;
+    image.loading = 'lazy';
+    setImageSource(image, src);
+    item.appendChild(image);
+
+    if (canOpenLightbox) {
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('aria-label', `Открыть изображение ${index + 1} из ${safeImages.length}`);
+      item.addEventListener('click', () => lightbox.open(index, item));
+      item.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          lightbox.open(index, item);
+        }
+      });
+    }
+
+    slider.appendChild(item);
+  });
+
+  const updateSliderButtons = () => {
+    const fits = slider.scrollWidth <= slider.clientWidth + 1;
+    slider.classList.toggle('is-centered', fits);
+    previous.disabled = slider.scrollLeft <= 0;
+    next.disabled = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 1;
   };
-  previous.addEventListener('click', () => showImage(-1));
-  next.addEventListener('click', () => showImage(1));
+
+  previous.addEventListener('click', () => {
+    slider.scrollTo({ left: slider.scrollLeft - slider.clientWidth * 0.85, behavior: 'smooth' });
+  });
+  next.addEventListener('click', () => {
+    slider.scrollTo({ left: slider.scrollLeft + slider.clientWidth * 0.85, behavior: 'smooth' });
+  });
+  slider.addEventListener('scroll', updateSliderButtons);
+  const cleanupSlider = () => {
+    window.removeEventListener('resize', updateSliderButtons);
+    activeGalleryCleanups.delete(cleanupSlider);
+  };
+  window.addEventListener('resize', updateSliderButtons);
+  activeGalleryCleanups.add(cleanupSlider);
+
   if (safeImages.length < 2) {
-    previous.hidden = true;
-    next.hidden = true;
+    previous.style.display = 'none';
+    next.style.display = 'none';
   }
 
-  gallery.append(slider, previous, next);
+  sliderContainer.append(previous, slider, next);
+  if (canOpenLightbox) {
+    const tapHint = document.createElement('div');
+    tapHint.className = 'mobile-tap-hint';
+    tapHint.setAttribute('aria-hidden', 'true');
+    const hintIcon = document.createElement('i');
+    hintIcon.className = 'fa-solid fa-hand-pointer';
+    tapHint.appendChild(hintIcon);
+    sliderContainer.appendChild(tapHint);
+  }
+
+  gallery.appendChild(sliderContainer);
   block.appendChild(gallery);
   container.appendChild(block);
+  updateSliderButtons();
+  requestAnimationFrame(updateSliderButtons);
 }
 
 function createGalleryButton(className, label, icon) {
   const button = document.createElement('button');
-  button.className = `gallery-nav ${className}`;
+  button.className = className;
   button.type = 'button';
   button.setAttribute('aria-label', label);
   const iconElement = document.createElement('i');
@@ -162,82 +209,208 @@ function createGalleryButton(className, label, icon) {
   return button;
 }
 
-function renderVideo(block, videoUrl, gameId, wrapper) {
+function createImageLightbox(images, title) {
+  const modal = document.createElement('div');
+  modal.className = 'modal no-select news-gallery-lightbox';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', `${title} — изображения`);
+
+  const closeButton = document.createElement('button');
+  closeButton.className = 'modal-close';
+  closeButton.type = 'button';
+  closeButton.setAttribute('aria-label', 'Закрыть галерею');
+  closeButton.textContent = '×';
+
+  const image = document.createElement('img');
+  image.className = 'modal-content';
+  image.alt = '';
+
+  const previous = createGalleryButton('modal-nav prev-modal', 'Предыдущее изображение', 'fa-caret-left');
+  const next = createGalleryButton('modal-nav next-modal', 'Следующее изображение', 'fa-caret-right');
+  const counter = document.createElement('div');
+  counter.className = 'modal-counter';
+  const thumbnailsContainer = document.createElement('div');
+  thumbnailsContainer.className = 'modal-thumbnails-container';
+  const thumbnails = document.createElement('div');
+  thumbnails.className = 'modal-thumbnails-slider';
+
+  const thumbnailItems = images.map((src, index) => {
+    const item = document.createElement('div');
+    item.className = 'modal-screenshot-item';
+    item.setAttribute('role', 'button');
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('aria-label', `Показать изображение ${index + 1}`);
+    const thumbnail = document.createElement('img');
+    thumbnail.alt = `Миниатюра ${index + 1}`;
+    thumbnail.loading = 'lazy';
+    setImageSource(thumbnail, src);
+    item.appendChild(thumbnail);
+    item.addEventListener('click', () => showImage(index));
+    item.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        showImage(index);
+      }
+    });
+    thumbnails.appendChild(item);
+    return item;
+  });
+
+  thumbnailsContainer.appendChild(thumbnails);
+  modal.append(closeButton, previous, image, next, counter, thumbnailsContainer);
+  document.body.appendChild(modal);
+
+  let currentIndex = 0;
+  let trigger = null;
+  let closeTimer = null;
+  let touchStartX = 0;
+  const updateImage = () => {
+    image.style.opacity = '0';
+    image.src = images[currentIndex];
+    image.alt = `${title} — изображение ${currentIndex + 1} из ${images.length}`;
+    image.onload = () => {
+      image.style.opacity = '1';
+    };
+    if (image.complete) image.style.opacity = '1';
+    counter.textContent = `${currentIndex + 1} / ${images.length}`;
+    thumbnailItems.forEach((item, index) => {
+      const active = index === currentIndex;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+    const activeThumbnail = thumbnailItems[currentIndex];
+    if (activeThumbnail) {
+      const thumbnailsRect = thumbnails.getBoundingClientRect();
+      const thumbnailRect = activeThumbnail.getBoundingClientRect();
+      const centeredScrollLeft = thumbnails.scrollLeft +
+        thumbnailRect.left + thumbnailRect.width / 2 -
+        (thumbnailsRect.left + thumbnailsRect.width / 2);
+      const maxScrollLeft = thumbnails.scrollWidth - thumbnails.clientWidth;
+      thumbnails.scrollTo({
+        left: Math.min(Math.max(centeredScrollLeft, 0), maxScrollLeft),
+        behavior: 'smooth'
+      });
+    }
+  };
+  const showImage = index => {
+    currentIndex = (index + images.length) % images.length;
+    updateImage();
+  };
+  const finishClose = () => {
+    modal.style.display = 'none';
+    modal.classList.remove('closing');
+    closeTimer = null;
+    if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    trigger = null;
+  };
+  const close = () => {
+    if (!modal.classList.contains('opening')) return;
+    modal.classList.remove('opening');
+    modal.classList.add('closing');
+    closeTimer = setTimeout(finishClose, 300);
+  };
+  const onKeyDown = event => {
+    if (!modal.classList.contains('opening')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      close();
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showImage(currentIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  };
+  const dispose = () => {
+    if (closeTimer) clearTimeout(closeTimer);
+    window.removeEventListener('keydown', onKeyDown, true);
+    modal.remove();
+    activeGalleryCleanups.delete(dispose);
+  };
+
+  previous.addEventListener('click', () => showImage(currentIndex - 1));
+  next.addEventListener('click', () => showImage(currentIndex + 1));
+  closeButton.addEventListener('click', close);
+  modal.addEventListener('click', event => {
+    if (event.target === modal) close();
+  });
+  image.addEventListener('touchstart', event => {
+    touchStartX = event.touches[0].clientX;
+  }, { passive: true });
+  image.addEventListener('touchend', event => {
+    const difference = touchStartX - event.changedTouches[0].clientX;
+    if (Math.abs(difference) > 50) showImage(currentIndex + (difference > 0 ? 1 : -1));
+  }, { passive: true });
+  window.addEventListener('keydown', onKeyDown, true);
+  if (images.length < 2) {
+    previous.style.display = 'none';
+    next.style.display = 'none';
+  }
+  activeGalleryCleanups.add(dispose);
+
+  return {
+    open(index, source) {
+      if (closeTimer) clearTimeout(closeTimer);
+      trigger = source;
+      showImage(index);
+      modal.classList.remove('closing');
+      modal.style.display = 'flex';
+      modal.classList.add('opening');
+      closeButton.focus({ preventScroll: true });
+    }
+  };
+}
+
+function renderVideo(block, videoUrl, gameId, title, gameName, wrapper) {
   const player = document.createElement('div');
   player.className = 'news-video-player';
-  const frame = document.createElement('div');
-  frame.className = 'news-video-frame';
-  frame.tabIndex = 0;
-  const video = document.createElement('video');
-  video.className = 'news-video';
-  video.preload = 'metadata';
-  video.playsInline = true;
-  if (typeof block.poster === 'string') {
-    const posterUrl = getBlockMediaUrl(block.poster, block.mediaUrls, gameId);
-    if (posterUrl) video.poster = posterUrl;
-  }
-  const source = document.createElement('source');
-  source.src = videoUrl;
-  video.appendChild(source);
+  const launch = document.createElement('button');
+  launch.className = 'news-video-launch';
+  launch.type = 'button';
+  launch.setAttribute('aria-label', `Воспроизвести видео: ${title}`);
+  const preview = document.createElement('video');
+  preview.className = 'news-video-preview';
+  preview.preload = 'metadata';
+  preview.muted = true;
+  preview.playsInline = true;
+  preview.setAttribute('aria-hidden', 'true');
+  preview.tabIndex = -1;
+  preview.addEventListener('loadedmetadata', () => {
+    if (!Number.isFinite(preview.duration) || preview.duration <= 0) return;
+    const middleStart = preview.duration * 0.4;
+    const middleEnd = preview.duration * 0.6;
+    preview.currentTime = middleStart + Math.random() * (middleEnd - middleStart);
+  }, { once: true });
+  preview.addEventListener('seeked', () => {
+    preview.classList.add('is-ready');
+  }, { once: true });
+  preview.addEventListener('error', () => {
+    console.error(`Не удалось загрузить кадр предпросмотра видео: ${videoUrl}`, preview.error);
+  }, { once: true });
+  preview.src = videoUrl;
+  launch.appendChild(preview);
 
-  const controls = document.createElement('div');
-  controls.className = 'video-controls news-video-controls';
-  const timeline = document.createElement('div');
-  timeline.className = 'timeline-group';
-  const progress = document.createElement('input');
-  progress.className = 'progress-bar news-video-progress';
-  progress.type = 'range';
-  progress.min = '0';
-  progress.max = '1';
-  progress.step = 'any';
-  progress.value = '0';
-  progress.setAttribute('aria-label', 'Позиция видео');
-
-  const row = document.createElement('div');
-  row.className = 'controls-bottom';
-
-  const leftControls = document.createElement('div');
-  leftControls.className = 'control-group left-group';
-  const playButton = createVideoButton('control-btn news-video-play', 'Воспроизвести', 'fa-play');
-  leftControls.appendChild(playButton);
-
-  const timeGroup = document.createElement('div');
-  timeGroup.className = 'control-group time-group';
-  const timeDisplay = document.createElement('div');
-  timeDisplay.className = 'time-display combined-time';
-  const currentTime = document.createElement('span');
-  currentTime.className = 'news-video-current-time';
-  currentTime.textContent = '00:00';
-  const timeSeparator = document.createElement('span');
-  timeSeparator.className = 'time-separator';
-  timeSeparator.textContent = ' / ';
-  const durationDisplay = document.createElement('span');
-  durationDisplay.className = 'news-video-duration';
-  durationDisplay.textContent = '00:00';
-  timeDisplay.append(currentTime, timeSeparator, durationDisplay);
-  timeGroup.appendChild(timeDisplay);
-
-  const rightControls = document.createElement('div');
-  rightControls.className = 'control-group right-group';
-  const volumeGroup = document.createElement('div');
-  volumeGroup.className = 'volume-group';
-  const volumeButton = createVideoButton('control-btn news-video-mute', 'Выключить звук', 'fa-volume-up');
-  const volume = document.createElement('input');
-  volume.className = 'volume-bar news-video-volume';
-  volume.type = 'range';
-  volume.min = '0';
-  volume.max = '1';
-  volume.step = '0.01';
-  volume.value = String(video.volume);
-  volume.setAttribute('aria-label', 'Громкость');
-  volumeGroup.append(volumeButton, volume);
-  const fullscreenButton = createVideoButton('control-btn news-video-fullscreen', 'На весь экран', 'fa-expand');
-  rightControls.append(volumeGroup, fullscreenButton);
-  row.append(leftControls, timeGroup, rightControls);
-  timeline.appendChild(progress);
-  controls.append(timeline, row);
-  frame.append(video, controls);
-  player.appendChild(frame);
+  const playIcon = document.createElement('span');
+  playIcon.className = 'news-video-play-icon';
+  const icon = document.createElement('i');
+  icon.className = 'fa-solid fa-play';
+  icon.setAttribute('aria-hidden', 'true');
+  playIcon.appendChild(icon);
+  launch.appendChild(playIcon);
+  launch.addEventListener('click', () => {
+    const videoPlayer = window.videoPlayer;
+    if (!videoPlayer) {
+      console.error('Видеоплеер новостей ещё не загружен.');
+      return;
+    }
+    videoPlayer.ready.then(playerInstance => {
+      playerInstance.play(videoUrl, '', title, gameId, false, gameName || '');
+    }).catch(error => {
+      console.error('Не удалось открыть видео в общем видеоплеере:', error);
+    });
+  });
+  player.appendChild(launch);
   wrapper.appendChild(player);
 
   if (typeof block.caption === 'string' && block.caption.trim()) {
@@ -247,130 +420,6 @@ function renderVideo(block, videoUrl, gameId, wrapper) {
     wrapper.appendChild(caption);
   }
 
-  const updateTime = () => {
-    const duration = Number.isFinite(video.duration) ? video.duration : 0;
-    const position = Number.isFinite(video.currentTime) ? video.currentTime : 0;
-    const value = duration ? position / duration : 0;
-    progress.value = String(value);
-    progress.style.setProperty('--progress', (value * 100).toFixed(2));
-    currentTime.textContent = formatTime(position);
-    durationDisplay.textContent = formatTime(duration);
-  };
-  let hideControlsTimeout = null;
-  const isMobileFullscreen = () => window.matchMedia(
-    '(max-width: 768px), (max-width: 900px) and (max-height: 500px)'
-  ).matches &&
-    (document.fullscreenElement === frame || document.webkitFullscreenElement === frame);
-  const revealControls = () => {
-    controls.classList.remove('hidden');
-    if (hideControlsTimeout !== null) clearTimeout(hideControlsTimeout);
-    hideControlsTimeout = null;
-    if (video.paused || !isMobileFullscreen()) return;
-
-    hideControlsTimeout = setTimeout(() => {
-      if (!video.paused && isMobileFullscreen()) controls.classList.add('hidden');
-      hideControlsTimeout = null;
-    }, 1800);
-  };
-  const updatePlayState = () => {
-    const icon = playButton.querySelector('i');
-    icon.className = `fas fa-${video.paused ? 'play' : 'pause'}`;
-    playButton.setAttribute('aria-label', video.paused ? 'Воспроизвести' : 'Приостановить');
-    frame.classList.toggle('paused', video.paused);
-    revealControls();
-  };
-  const updateVolumeState = () => {
-    const muted = video.muted || video.volume === 0;
-    const icon = volumeButton.querySelector('i');
-    icon.className = `fas fa-volume-${muted ? 'mute' : 'up'}`;
-    volumeButton.setAttribute('aria-label', muted ? 'Включить звук' : 'Выключить звук');
-    volume.value = muted ? '0' : String(video.volume);
-    volume.style.setProperty('--volume-progress', (Number(volume.value) * 100).toFixed(2));
-  };
-  const togglePlay = () => {
-    if (video.paused) {
-      video.play().catch(error => console.error('Не удалось воспроизвести видео:', error));
-    } else {
-      video.pause();
-    }
-  };
-
-  playButton.addEventListener('click', togglePlay);
-  video.addEventListener('click', togglePlay);
-  frame.addEventListener('pointerdown', revealControls);
-  frame.addEventListener('pointermove', () => {
-    if (isMobileFullscreen()) revealControls();
-  });
-  frame.addEventListener('fullscreenchange', revealControls);
-  frame.addEventListener('webkitfullscreenchange', revealControls);
-  video.addEventListener('play', updatePlayState);
-  video.addEventListener('pause', updatePlayState);
-  video.addEventListener('timeupdate', updateTime);
-  video.addEventListener('loadedmetadata', updateTime);
-  video.addEventListener('durationchange', updateTime);
-  video.addEventListener('volumechange', updateVolumeState);
-  video.addEventListener('error', () => {
-    console.error(`Не удалось загрузить видео: ${videoUrl}`, video.error);
-  });
-  progress.addEventListener('input', () => {
-    if (!Number.isFinite(video.duration)) return;
-    video.currentTime = video.duration * Number(progress.value);
-    updateTime();
-  });
-  volumeButton.addEventListener('click', () => {
-    video.muted = !(video.muted || video.volume === 0);
-    updateVolumeState();
-  });
-  volume.addEventListener('input', () => {
-    video.volume = Number(volume.value);
-    video.muted = video.volume === 0;
-    updateVolumeState();
-  });
-  fullscreenButton.addEventListener('click', () => {
-    const isFullscreen = document.fullscreenElement === frame || document.webkitFullscreenElement === frame;
-    if (isFullscreen) {
-      const exitFullscreen = document.exitFullscreen || document.webkitExitFullscreen;
-      if (exitFullscreen) {
-        Promise.resolve(exitFullscreen.call(document))
-          .catch(error => console.error('Не удалось выйти из полноэкранного режима:', error));
-      }
-    } else {
-      const requestFullscreen = frame.requestFullscreen || frame.webkitRequestFullscreen;
-      if (requestFullscreen) {
-        Promise.resolve(requestFullscreen.call(frame))
-          .catch(error => console.error('Не удалось включить полноэкранный режим:', error));
-      }
-    }
-  });
-  frame.addEventListener('keydown', event => {
-    if (event.target === frame && (event.key === 'Enter' || event.key === ' ')) {
-      event.preventDefault();
-      togglePlay();
-    }
-  });
-
-  updateTime();
-  updatePlayState();
-  updateVolumeState();
-}
-
-function createVideoButton(className, label, icon) {
-  const button = document.createElement('button');
-  button.className = className;
-  button.type = 'button';
-  button.setAttribute('aria-label', label);
-  const iconElement = document.createElement('i');
-  iconElement.className = `fas ${icon}`;
-  iconElement.setAttribute('aria-hidden', 'true');
-  button.appendChild(iconElement);
-  return button;
-}
-
-function formatTime(seconds) {
-  const safeSeconds = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
-  const minutes = Math.floor(safeSeconds / 60);
-  const remainingSeconds = Math.floor(safeSeconds % 60);
-  return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
 }
 
 function appendFormattedText(element, value) {
@@ -417,7 +466,7 @@ function appendLinkOrText(element, urlValue, label) {
 function getBlockMediaUrl(value, external, gameId) {
   if (external) return getSafeMediaUrl(value);
   if (typeof value !== 'string' || !gameId) return null;
-  return getSafeMediaUrl(`assets/pages/games/${gameId}/imgs/screens/${value}`);
+  return getSafeMediaUrl(`assets/pages/games/${gameId}/news/${value}`);
 }
 
 function setImageSource(image, value) {
@@ -450,3 +499,4 @@ function getSafeLinkUrl(value) {
   }
   return null;
 }
+

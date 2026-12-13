@@ -530,14 +530,16 @@ main {
 .modal-banner-container {
     position: relative;
     width: 100%;
-    height: 400px;
+    aspect-ratio: 16 / 9;
+    background: #000;
     overflow: hidden;
 }
 
 .modal-banner {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    background: #000;
     transition: opacity 0.3s ease;
 }
 
@@ -854,15 +856,6 @@ main {
         overflow: hidden;
     }
 
-    .modal-banner-container {
-        width: 100%;
-        height: 280px;
-    }
-
-    .modal-banner {
-        object-fit: cover;
-    }
-
     .modal-body {
         padding: 20px;
     }
@@ -923,8 +916,7 @@ main {
         width: 90%;
     }
 
-    .news-gallery,
-    .modal-banner-container {
+    .news-gallery {
         height: 220px;
     }
 

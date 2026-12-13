@@ -1,4 +1,4 @@
-
+﻿
 import { getDominantColor } from './getDominantColor.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       trailers = game.trailersPage.filter(trailer => trailer.addToSinglePage === true);
     }
   } catch (error) {
-    console.error('Ошибка загрузки games.json:', error);
+    console.error('РћС€РёР±РєР° Р·Р°РіСЂСѓР·РєРё games.json:', error);
     trailersSection.style.display = 'none';
     return;
   }
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function buildPreviewPath(preview) {
-    return `assets/pages/games/${gameId}/imgs/previews/${preview}`;
+    return `assets/pages/games/${gameId}/previews/${preview}`;
   }
 
   async function createPoster(videoFile, previewFile = null) {
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         quality: 8
       });
     } catch (e) {
-      console.warn('Цвет по умолчанию:', e.message);
+      console.warn('Р¦РІРµС‚ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ:', e.message);
     }
 
     const trailerItem = document.createElement('div');
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="trailer-card">
         <img 
           src="${posterUrl}" 
-          alt="Обложка: ${trailer.name}" 
+          alt="РћР±Р»РѕР¶РєР°: ${trailer.name}" 
           class="trailer-poster" 
           loading="lazy"
         >
@@ -155,3 +155,4 @@ document.addEventListener('DOMContentLoaded', async () => {
     videoContainer.appendChild(trailerItem);
   }
 });
+

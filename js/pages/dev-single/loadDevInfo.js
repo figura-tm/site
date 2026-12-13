@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+﻿document.addEventListener('DOMContentLoaded', () => {
   const urlParams = new URLSearchParams(window.location.search);
   const devId = urlParams.get('id');
 
@@ -27,11 +27,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (dev.banner.endsWith('.mp4')) {
           bannerEl.innerHTML = `
             <video autoplay muted loop playsinline>
-              <source src="assets/pages/devs/${devId}/${dev.banner}" type="video/mp4">
+              <source src="assets/pages/devs/${devId}/banners/${dev.banner}" type="video/mp4">
             </video>
           `;
         } else {
-          bannerEl.style.backgroundImage = `url(assets/pages/devs/${devId}/${dev.banner})`;
+          bannerEl.style.backgroundImage = `url(assets/pages/devs/${devId}/banners/${dev.banner})`;
         }
       } else if (dev.bg) {
         if (dev.bg.startsWith('linear-gradient') || dev.bg.startsWith('#')) {
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('dev-name').textContent = dev.name;
 
       const logoEl = document.getElementById('dev-logo');
-      logoEl.src = `assets/pages/devs/${devId}/${dev.logo}`;
+      logoEl.src = `assets/pages/devs/${devId}/logos/${dev.logo}`;
       logoEl.onerror = () => logoEl.style.display = 'none';
 
       const descriptionEl = document.getElementById('dev-description');
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
             let avatarFallbackIndex = 0;
 
             const image = document.createElement('img');
-            image.src = `assets/pages/devs/${devId}/imgs/screens/members/${encodeURIComponent(member.name.trim())}.png`;
+            image.src = `assets/pages/devs/${devId}/screenshots/members/${encodeURIComponent(member.name.trim())}.png`;
             image.alt = '';
             image.onerror = () => {
               if (avatarFallbackIndex < avatarFallbacks.length) {

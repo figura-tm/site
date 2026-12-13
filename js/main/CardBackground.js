@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
     const SLIDE_INTERVAL = 3000;
     const TOTAL_GAME_SCREENSHOTS = 5;
     const TOTAL_TRAILER_CYCLE_SECONDS = 9;
@@ -56,7 +56,7 @@
             const screenPaths = [];
             for (const [gameId, game] of Object.entries(data.projects || {})) {
                 if (game.visible !== true || !Array.isArray(game.screens)) continue;
-                const basePath = `assets/pages/games/${gameId}/imgs/screens/`;
+                const basePath = `assets/pages/games/${gameId}/screenshots/`;
                 for (const screen of game.screens) {
                     if (typeof screen === 'string' && screen.trim()) {
                         screenPaths.push(`${basePath}${screen}`);
@@ -301,3 +301,4 @@
         ]);
     });
 })();
+

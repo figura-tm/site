@@ -1,6 +1,11 @@
 class VideoPlayer {
   constructor() {
+    this.ready = new Promise(resolve => {
+      this.resolveReady = resolve;
+    });
     this._scrollLockY = 0;
+    this._bodyScrollLock = null;
+    this._previousBodyOverflow = null;
     this.modal = document.getElementById('video-modal');
     this.video = document.getElementById('video-player');
     this.closeBtn = document.getElementById('video-modal-close');
@@ -37,6 +42,7 @@ class VideoPlayer {
     }
 
     this.initEvents();
+    this.resolveReady(this);
   }
 
   isMobileDevice() {
@@ -78,6 +84,7 @@ class VideoPlayer {
       if (this.modal && this.video && this.fullscreenContainer) {
         observer.disconnect();
         this.initEvents();
+        this.resolveReady(this);
       }
     });
     observer.observe(document.body, { childList: true, subtree: true });
@@ -400,6 +407,9 @@ class VideoPlayer {
 
     if (enable) {
       this.fullscreenContainer.classList.add('mobile-fullscreen');
+      if (this._previousBodyOverflow === null) {
+        this._previousBodyOverflow = document.body.style.overflow;
+      }
       document.body.style.overflow = 'hidden';
       if (this.isMobileDevice()) {
         const requestFullscreen = this.modal.requestFullscreen || this.modal.webkitRequestFullscreen;
@@ -424,7 +434,10 @@ class VideoPlayer {
       }
     } else {
       this.fullscreenContainer.classList.remove('mobile-fullscreen');
-      document.body.style.overflow = '';
+      if (this._previousBodyOverflow !== null) {
+        document.body.style.overflow = this._previousBodyOverflow;
+        this._previousBodyOverflow = null;
+      }
     }
     
     this.updateMobileRotation();
@@ -544,10 +557,16 @@ class VideoPlayer {
     this.prevTrailerBtn.style.display = showNav ? 'flex' : 'none';
     this.nextTrailerBtn.style.display = showNav ? 'flex' : 'none';
 
+    this.progressBar.value = 0;
+    this.progressBar.style.setProperty('--progress', '0');
+    this.currentTimeEl.textContent = '00:00';
+
     this.lockBodyScroll();
     this.modal.classList.add('active');
     if (this.isMobileDevice()) {
       this.handleMobileFullscreenFallback(true);
+    } else {
+      this.onFullscreenChange();
     }
     this.video.load();
 
@@ -558,6 +577,7 @@ class VideoPlayer {
     this.video.onloadedmetadata = () => {
       this.durationEl.textContent = this.formatTime(this.video.duration);
       this.progressBar.value = 0;
+      this.progressBar.style.setProperty('--progress', '0');
       this.currentTimeEl.textContent = '00:00';
     };
 
@@ -585,6 +605,11 @@ class VideoPlayer {
 
     this.video.pause();
     this.video.currentTime = 0;
+    if (this.progressBar) {
+      this.progressBar.value = 0;
+      this.progressBar.style.setProperty('--progress', '0');
+    }
+    if (this.currentTimeEl) this.currentTimeEl.textContent = '00:00';
     if (this.videoContainer) this.videoContainer.classList.remove('paused');
     this.modal.classList.remove('active');
     this.clearHideTimeout();
@@ -595,27 +620,49 @@ class VideoPlayer {
 
   lockBodyScroll() {
     try {
+      if (this._bodyScrollLock) return;
+
+      const body = document.body;
       this._scrollLockY = window.scrollY || window.pageYOffset;
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${this._scrollLockY}px`;
-      document.body.style.left = '0';
-      document.body.style.right = '0';
-      document.body.style.width = '100%';
-    } catch (e) {
-      console.warn('Failed to lock body scroll', e);
+      this._bodyScrollLock = {
+        alreadyLocked: body.style.position === 'fixed',
+        position: body.style.position,
+        top: body.style.top,
+        left: body.style.left,
+        right: body.style.right,
+        width: body.style.width
+      };
+
+      if (!this._bodyScrollLock.alreadyLocked) {
+        body.style.position = 'fixed';
+        body.style.top = `-${this._scrollLockY}px`;
+        body.style.left = '0';
+        body.style.right = '0';
+        body.style.width = '100%';
+      }
+    } catch (error) {
+      console.warn('Failed to lock body scroll', error);
     }
   }
 
   unlockBodyScroll() {
     try {
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.width = '';
-      window.scrollTo(0, this._scrollLockY || 0);
-    } catch (e) {
-      console.warn('Failed to unlock body scroll', e);
+      const previousLock = this._bodyScrollLock;
+      if (!previousLock) return;
+
+      const body = document.body;
+      body.style.position = previousLock.position;
+      body.style.top = previousLock.top;
+      body.style.left = previousLock.left;
+      body.style.right = previousLock.right;
+      body.style.width = previousLock.width;
+      this._bodyScrollLock = null;
+
+      if (!previousLock.alreadyLocked) {
+        window.scrollTo(0, this._scrollLockY || 0);
+      }
+    } catch (error) {
+      console.warn('Failed to unlock body scroll', error);
     }
   }
 

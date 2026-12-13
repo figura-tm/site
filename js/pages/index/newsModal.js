@@ -26,6 +26,8 @@ export function openNewsModal(news) {
 
     modalImageIndex = 0;
     modal.style.display = 'block';
+    modal.scrollTop = 0;
+    text.scrollTop = 0;
     document.body.style.overflow = 'hidden';
 
     setTimeout(() => modal.classList.add('show'), 10);

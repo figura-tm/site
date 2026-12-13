@@ -171,10 +171,13 @@
 
 
 .modal-content {
-  max-width: 90vw;
-  max-height: 75vh;
-  width: auto;
+  width: min(90vw, 121vh);
   height: auto;
+  aspect-ratio: 16 / 9;
+  max-width: 90vw;
+  max-height: none;
+  background: #000;
+  object-fit: contain;
   border-radius: 12px;
   border: 1px solid var(--btn-border);
   transition: transform 0.3s ease, opacity 0.3s ease;
@@ -218,23 +221,6 @@
   right: 20px;
 }
 
-.modal-close {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  color: #fff;
-  font-size: 48px;
-  font-weight: bold;
-  cursor: pointer;
-  opacity: 0.8;
-  transition: opacity 0.2s;
-  z-index: 1001;
-}
-
-.modal-close:hover {
-  opacity: 1;
-}
-
 .modal-counter {
   position: absolute;
   top: 70px;
@@ -267,7 +253,8 @@
   display: flex;
   gap: 15px;
   overflow-x: auto;
-  padding: 10px 0;
+  box-sizing: border-box;
+  padding: 10px max(0px, calc((100% - 150px) / 2));
   width: 100%;
   scrollbar-width: none;
   scrollbar-color: #444 #111;
@@ -306,7 +293,7 @@
   cursor: pointer;
   transition: all 0.2s;
   border: 2px solid transparent;
-  scroll-snap-align: start;
+  scroll-snap-align: center;
 }
 
 .modal-screenshot-item.active {
@@ -346,6 +333,14 @@
 }
 
 #modal-img {
+  box-sizing: border-box;
+  width: min(90vw, 121vh);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-width: 90vw;
+  max-height: none;
+  object-fit: contain;
+  background: #000;
   opacity: 1;
   transition: opacity 0.3s ease;
   touch-action: pan-y;
@@ -432,13 +427,13 @@
     max-height: min(62vh, calc(100dvh - 190px));
   }
 
-  .modal-nav {
-    display: none;
+  #modal-img {
+    width: min(calc(100vw - 24px), 110vh);
+    max-width: calc(100vw - 24px);
   }
 
-  .modal-close {
-    top: max(16px, env(safe-area-inset-top));
-    right: max(16px, env(safe-area-inset-right));
+  .modal-nav {
+    display: none;
   }
 
   .modal-counter {
@@ -451,6 +446,11 @@
     min-width: 110px;
     width: 110px;
     height: 66px;
+  }
+
+  .modal-thumbnails-slider {
+    padding-right: max(0px, calc((100% - 110px) / 2));
+    padding-left: max(0px, calc((100% - 110px) / 2));
   }
 
   .modal-thumbnails-container {
@@ -492,10 +492,6 @@
     font-size: 18px;
   }
 
-  .modal-close {
-    font-size: 36px;
-    right: 20px;
-  }
 }
 #modal-img {
   pointer-events: auto;

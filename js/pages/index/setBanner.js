@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+﻿document.addEventListener('DOMContentLoaded', function() {
     fetch('json/index_banner.json')
         .then(response => response.json())
         .then(config => {
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             disablePictureInPicture
                             controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
                         >
-                            <source src="assets/pages/index/banner/${config.file}" type="video/${config.file.split('.').pop().toLowerCase()}">
+                            <source src="assets/pages/index/banners/${config.file}" type="video/${config.file.split('.').pop().toLowerCase()}">
                         </video>
                     `;
                     
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         contentSection.style.paddingTop = '50px';
                     }
                 } else {
-                    bannerWrapper.innerHTML = `<img src="assets/pages/index/banner/${config.file}" alt="banner" class="banner">`;
+                    bannerWrapper.innerHTML = `<img src="assets/pages/index/banners/${config.file}" alt="banner" class="banner">`;
                 }
             }
 

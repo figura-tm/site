@@ -1,4 +1,4 @@
-{
+﻿{
   "projects": {
     "ch": {
       "name": "Christmas Helpers",
@@ -61,7 +61,7 @@
         }
       ],
       "indexPage": {
-        "backgroundPath": "assets/pages/games/ch/imgs/screens/5.png",
+        "backgroundPath": "assets/pages/games/ch/screenshots/5.png",
         "opacity": 0.5
       },
       "activities": [
@@ -69,7 +69,7 @@
           "isFeature": false,
           "date": "24.01.2026",
           "title": "v0.2 - «Живые краски»",
-          "cover": "upd0.2.png",
+          "cover": "0.2.png",
           "blocks": [
             {
               "type": "lable",
@@ -180,7 +180,7 @@
         "3.png"
       ],
       "indexPage": {
-        "backgroundPath": "assets/pages/games/gray/background.png",
+        "backgroundPath": "assets/pages/games/gray/banners/background.png",
         "opacity": 1
       },
       "trailers": [
@@ -219,6 +219,10 @@
             {
               "type": "imgs",
               "content": ["2026-12-11_01.19.43.png", "2026-12-11_01.20.25.png"]
+            },
+            {
+              "type": "video",
+              "content": "s.mp4"
             }
           ]
         }

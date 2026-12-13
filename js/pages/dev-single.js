@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', async function() {
+﻿document.addEventListener('DOMContentLoaded', async function() {
     const urlParams = new URLSearchParams(window.location.search);
     const devId = urlParams.get('devId');
 
@@ -75,8 +75,8 @@ document.addEventListener('DOMContentLoaded', async function() {
         
         const logoImg = document.querySelector('.logo-dev');
         const devNameEl = document.querySelector('.dev-name');
-        document.title = `Разработчик ${devData.name.toUpperCase()}`;
-        logoImg.src = `assets/pages/devs/${devId}/${devData.logo || ''}`;
+        document.title = `Р Р°Р·СЂР°Р±РѕС‚С‡РёРє ${devData.name.toUpperCase()}`;
+        logoImg.src = `assets/pages/devs/${devId}/logos/${devData.logo || ''}`;
         logoImg.alt = ``;
         devNameEl.textContent = devData.name;
 
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             const img = document.createElement('img');
             img.src = screen.startsWith('http') || screen.startsWith('/')
                 ? screen
-                : `assets/pages/devs/${devId}/imgs/screens/${screen}`;
+                : `assets/pages/devs/${devId}/screenshots/${screen}`;
             img.alt = ``;
             img.className = 'screen';
             
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             ? dataEl.style.textAlign = 'right'
             : dataEl.style.textAlign = 'center';
         dataEl.textContent = devData.data 
-            ? `*Данные ${devData.data} года` 
+            ? `*Р”Р°РЅРЅС‹Рµ ${devData.data} РіРѕРґР°` 
             : '';
 
         
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             .map(([id, game]) => ({ id, ...game }));
         
         if (jointGames.length > 0 && devData.name != "Mijaster Studios") {
-            gamesTitle.textContent = `Совместные игры с MIJASTER STUDIOS`;
+            gamesTitle.textContent = `РЎРѕРІРјРµСЃС‚РЅС‹Рµ РёРіСЂС‹ СЃ MIJASTER STUDIOS`;
             gamesContainer.innerHTML = '';
             
             jointGames.forEach((game, index) => {
@@ -253,6 +253,6 @@ document.addEventListener('DOMContentLoaded', async function() {
         }
     } catch (error) {
         console.error('Error loading data:', error);
-        document.querySelector('.data').textContent = '*Ошибка загрузки данных';
+        document.querySelector('.data').textContent = '*РћС€РёР±РєР° Р·Р°РіСЂСѓР·РєРё РґР°РЅРЅС‹С…';
     }
 });
