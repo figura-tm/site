@@ -39,7 +39,7 @@ function checkChristmasPeriod() {
   
   if (!christmasIcon) return;
   
-  const isDecember = currentMonth === 11 && currentDate >= 15;
+  const isDecember = currentMonth === 11 && currentDate >= 14;
   const isJanuary = currentMonth === 0 && currentDate <= 3;
   
   if (isDecember || isJanuary) {
