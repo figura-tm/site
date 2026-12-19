@@ -53,7 +53,7 @@
         : [];
       const configuredScreenSet = new Set(configuredScreens);
       const gameScreens = Object.entries(projects)
-        .filter(([, game]) => Array.isArray(game.dev) && game.dev.includes(id))
+        .filter(([, game]) => game.visible && Array.isArray(game.dev) && game.dev.includes(id))
         .flatMap(([gameId, game]) => (Array.isArray(game.screens) ? game.screens : [])
           .filter(screen => typeof screen === 'string' && screen.trim())
           .map(screen => `assets/pages/games/${gameId}/screenshots/${screen}`))
@@ -78,8 +78,8 @@
       item.className = 'screenshot-item';
       item.setAttribute('role', 'button');
       item.setAttribute('tabindex', '0');
-      item.setAttribute('aria-label', `РћС‚РєСЂС‹С‚СЊ СЃРєСЂРёРЅС€РѕС‚ ${index + 1} РёР· ${screenshots.length}`);
-      item.innerHTML = `<img src="${src}" alt="РЎРєСЂРёРЅС€РѕС‚ РёРіСЂС‹" loading="lazy">`;
+      item.setAttribute('aria-label', `Открыть скриншот ${index + 1} из ${screenshots.length}`);
+      item.innerHTML = `<img src="${src}" alt="Скриншот игры" loading="lazy">`;
       item.addEventListener('click', () => openModal(src, item));
       item.addEventListener('keydown', event => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -124,7 +124,7 @@
       modalTrigger = trigger || null;
 
       modalImg.src = screenshots[currentModalIndex];
-      modalImg.alt = `РЎРєСЂРёРЅС€РѕС‚ ${currentModalIndex + 1} РёР· ${screenshots.length}`;
+      modalImg.alt = `Скриншот ${currentModalIndex + 1} из ${screenshots.length}`;
       lockBodyScroll();
       modal.classList.remove('closing');
       modal.classList.add('opening');
@@ -143,8 +143,8 @@
           item.className = 'modal-screenshot-item';
           item.setAttribute('role', 'button');
           item.setAttribute('tabindex', '0');
-          item.setAttribute('aria-label', `РџРѕРєР°Р·Р°С‚СЊ СЃРєСЂРёРЅС€РѕС‚ ${i + 1}`);
-          item.innerHTML = `<img src="${imgSrc}" alt="РџСЂРµРІСЊСЋ ${i + 1}" loading="lazy">`;
+          item.setAttribute('aria-label', `Показать скриншот ${i + 1}`);
+          item.innerHTML = `<img src="${imgSrc}" alt="Превью ${i + 1}" loading="lazy">`;
 
           item.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -175,7 +175,7 @@
       modalImg.style.opacity = 0;
       setTimeout(() => {
         modalImg.src = screenshots[currentModalIndex];
-        modalImg.alt = `РЎРєСЂРёРЅС€РѕС‚ ${currentModalIndex + 1} РёР· ${screenshots.length}`;
+        modalImg.alt = `Скриншот ${currentModalIndex + 1} из ${screenshots.length}`;
         modalImg.onload = () => modalImg.style.opacity = 1;
         if (modalImg.complete) modalImg.style.opacity = 1;
 
@@ -309,4 +309,3 @@ function unlockBodyScroll() {
   document.body.style.width = '';
   window.scrollTo(0, _ss_lockY || 0);
 }
-

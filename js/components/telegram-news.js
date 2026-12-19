@@ -2,6 +2,7 @@ import { getNewsDateKey } from './news-data.js';
 
 const RSS_URL = 'https://rsshub.rssforever.com/telegram/channel/figura_team';
 const RSS_JSON_URL = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}`;
+const MIN_TELEGRAM_DATE = Date.parse('2026-12-20T00:00:00Z');
 
 export async function loadTelegramNews() {
   const response = await fetch(RSS_JSON_URL);
@@ -16,7 +17,8 @@ export async function loadTelegramNews() {
 
   const articles = data.items
     .map(createTelegramArticle)
-    .filter(article => article && getNewsDateKey(article));
+    .filter(article => article && getNewsDateKey(article))
+    .filter(article => article.timestamp >= MIN_TELEGRAM_DATE);
   return articles;
 }
 
@@ -26,6 +28,7 @@ function createTelegramArticle(item) {
   const timestamp = parseTelegramDate(item.pubDate);
   const url = getSafeHttpsUrl(item.link);
   if (!Number.isFinite(timestamp) || !url) return null;
+  if (timestamp < MIN_TELEGRAM_DATE) return null;
 
   const content = typeof item.content === 'string' && item.content
     ? item.content

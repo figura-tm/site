@@ -111,7 +111,7 @@
             let avatarFallbackIndex = 0;
 
             const image = document.createElement('img');
-            image.src = `assets/pages/devs/${devId}/screenshots/members/${encodeURIComponent(member.name.trim())}.png`;
+            image.src = `assets/pages/devs/${devId}/members/${encodeURIComponent(member.name.trim())}.png`;
             image.alt = '';
             image.onerror = () => {
               if (avatarFallbackIndex < avatarFallbacks.length) {
