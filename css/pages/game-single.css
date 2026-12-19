@@ -82,6 +82,41 @@ body {
   text-overflow: ellipsis;
 }
 
+.game-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.game-title-wrap #game-title {
+  display: block;
+  margin: 0;
+}
+
+.game-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-rating-stars {
+  display: inline-flex;
+  gap: 5px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--text-secondary);
+  /* color: #ffc107; */
+}
+
+.game-rating-value {
+  font-size: 1.25rem;
+  font-weight: 300;
+  /* color: #ffc107; */
+  color: var(--text-secondary);
+  line-height: 1;
+}
+
 .status {
   background-color: var(--accent-color);
   border-radius: 5px;
@@ -144,13 +179,6 @@ body {
   vertical-align: middle;
 }
 
-.disabled-link {
-  background-color: transparent !important;
-  border-color: var(--text-color) !important;
-  color: var(--text-color) !important;
-  margin-top: 50px;
-}
-
 .description {
   font-size: clamp(0.9rem, 1.5vw, 1.2rem);
   line-height: 1.8;
@@ -197,7 +225,7 @@ body {
   background-color: #fff;
   color: #000;
   font-size: 18px;
-  margin-top: 20px;
+  margin-top: 10px;
   letter-spacing: 2px;
   text-align: center;
   font-family: 'DelaGothicOne', sans-serif;
@@ -211,6 +239,13 @@ body {
 
 .game-link[hidden] {
   display: none;
+}
+
+.disabled-link {
+  background-color: transparent !important;
+  border-color: var(--text-color) !important;
+  color: var(--text-color) !important;
+  margin-top: 35px;
 }
 
 .game-link.loading {
@@ -1033,8 +1068,7 @@ body {
 }
 
 .download-icon {
-  width: 36px;
-  height: 36px;
+  width: 45px;
   flex: 0 0 36px;
   object-fit: contain;
 }
@@ -1074,7 +1108,6 @@ body {
   font-size: 12px;
   line-height: 1.35;
 }
-
 
 @keyframes modalFadeIn {
   from {
@@ -1309,12 +1342,42 @@ body {
   .download-btn {
     font-size: 14px;
   }
-
 }
 
 @media (max-width: 480px) {
   .game-poster {
     height: auto;
+  }
+
+  .game-title-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+
+  .game-title-wrap #game-title {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+  }
+
+  .game-rating {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .game-rating-stars {
+    justify-content: center !important;
   }
 
   .description {

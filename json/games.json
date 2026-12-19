@@ -1,12 +1,89 @@
 ﻿{
   "projects": {
+    "gray": {
+      "name": "Gray",
+      "dev": [
+        "figura"
+      ],
+      "status": null,
+      "players": "1 игрок",
+      "version": "1.12.2 Forge",
+      "releaseDate": "27.12.2026",
+      "revealDate": "21.01.2026 20:09",
+      "description": "",
+      "downloadable": false,
+      "downloadLinks": {
+        "direct": "christmas_helpers.zip",
+        "minecraft-inside": "https://minecraft-inside.ru/190317/"
+      },
+      "visible": false,
+      "tags": [
+        "одиночная",
+        "аркада",
+        "сюжет",
+        "хоррор"
+      ],
+      "screens": [
+        "1.png",
+        "2.png",
+        "3.png"
+      ],
+      "indexPage": {
+        "backgroundPath": "assets/pages/games/gray/banners/background.png",
+        "opacity": 1
+      },
+      "trailers": [
+        {
+          "file": "s.mp4",
+          "preview": "s.png",
+          "title": "Gray - Gameplay Trailer",
+          "date": "2026-12-13",
+          "addToSinglePage": true,
+          "addToTrailersPage": false
+        }
+      ],
+      "activities": [
+        {
+          "isFeature": true,
+          "date": "11.12.2025",
+          "title": "Об игре",
+          "cover": "new2.png",
+          "blocks": [
+            {
+              "type": "title",
+              "content": "Тут всё о Грени"
+            },
+            {
+              "type": "text",
+              "content": "Вот локация чёрная есть"
+            },
+            {
+              "type": "imgs",
+              "content": ["2026-12-11_01.18.16.png"]
+            },
+            {
+              "type": "text",
+              "content": "\nЕщё есть вот такое ЧУЧЕЛО"
+            },
+            {
+              "type": "imgs",
+              "content": ["2026-12-11_01.19.43.png", "2026-12-11_01.20.25.png"]
+            },
+            {
+              "type": "video",
+              "content": "s.mp4"
+            }
+          ]
+        }
+      ]
+    },
     "ch": {
       "name": "Christmas Helpers",
       "dev": [
         "figura"
       ],
       "status": null,
-      "players": "до 2",
+      "players": "до 3",
       "version": "1.12.2 Forge",
       "releaseDate": "17.01.2026",
       "revealDate": "21.01.2026 20:09",
@@ -146,83 +223,6 @@
             {
               "type": "text",
               "content": "Также обновление позже можно будет скачать и на **![Minecraft Inside,https://minecraft-inside.ru/190317/]**\n\nПриятной игры🤗"
-            }
-          ]
-        }
-      ]
-    },
-    "gray": {
-      "name": "Gray",
-      "dev": [
-        "figura"
-      ],
-      "status": null,
-      "players": "1 игрок",
-      "version": "1.12.2 Forge",
-      "releaseDate": "27.12.2026",
-      "revealDate": "21.01.2026 20:09",
-      "description": "",
-      "downloadable": false,
-      "downloadLinks": {
-        "direct": "christmas_helpers.zip",
-        "minecraft-inside": "https://minecraft-inside.ru/190317/"
-      },
-      "visible": true,
-      "tags": [
-        "одиночная",
-        "аркада",
-        "сюжет",
-        "хоррор"
-      ],
-      "screens": [
-        "1.png",
-        "2.png",
-        "3.png"
-      ],
-      "indexPage": {
-        "backgroundPath": "assets/pages/games/gray/banners/background.png",
-        "opacity": 1
-      },
-      "trailers": [
-        {
-          "file": "s.mp4",
-          "preview": "s.png",
-          "title": "Gray - Gameplay Trailer",
-          "date": "2026-12-13",
-          "addToSinglePage": true,
-          "addToTrailersPage": false
-        }
-      ],
-      "activities": [
-        {
-          "isFeature": true,
-          "date": "11.12.2025",
-          "title": "Об игре",
-          "cover": "new2.png",
-          "blocks": [
-            {
-              "type": "title",
-              "content": "Тут всё о Грени"
-            },
-            {
-              "type": "text",
-              "content": "Вот локация чёрная есть"
-            },
-            {
-              "type": "imgs",
-              "content": ["2026-12-11_01.18.16.png"]
-            },
-            {
-              "type": "text",
-              "content": "\nЕщё есть вот такое ЧУЧЕЛО"
-            },
-            {
-              "type": "imgs",
-              "content": ["2026-12-11_01.19.43.png", "2026-12-11_01.20.25.png"]
-            },
-            {
-              "type": "video",
-              "content": "s.mp4"
             }
           ]
         }

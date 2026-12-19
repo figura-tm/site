@@ -226,10 +226,6 @@
   background: var(--light-bg-color);
 }
 
-.team-member-card + .team-member-card {
-  
-}
-
 .team-member-avatar {
   display: grid;
   place-items: center;
@@ -238,6 +234,7 @@
   height: 60px;
   overflow: hidden;
   border-radius: 50%;
+  border: 2px solid var(--bg-color);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-color);
   font-family: 'DelaGothicOne', sans-serif;

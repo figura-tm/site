@@ -24,7 +24,7 @@ header {
 }
 
 header .logo {
-    height: 3.1cap;
+    height: 3.5cap;
     width: auto;
     animation: bounceIn 2s ease-in-out;
     transition: height 0.3s ease;
@@ -35,7 +35,7 @@ header.scrolled {
 }
 
 header.scrolled .logo {
-    height: 2.7cap;
+    height: 3cap;
 }
 
 .nav-menu {
@@ -272,5 +272,17 @@ header.scrolled .social-icons a {
         margin-top: 40px;
         position: relative;
         z-index: 0;
+    }
+
+    .christmas-icon {
+        width: 45px;
+        transform: scaleX(-1) rotateZ(-30deg) translate(50%, -50%);
+    }
+}
+
+@media (max-width: 480px) {
+    .christmas-icon {
+        width: 35px;
+        transform: scaleX(-1) rotateZ(-30deg) translate(50%, -50%);
     }
 }

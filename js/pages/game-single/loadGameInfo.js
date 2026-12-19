@@ -57,10 +57,10 @@
   const gameLink = document.getElementById('game-link');
   let downloadModalTrigger = null;
 
-  
   const GITHUB_OWNER = 'mijaster';
   const GITHUB_REPO = 'projects';
   const GITHUB_BRANCH = 'main';
+  const RATINGS_URL = 'https://raw.githubusercontent.com/figura-tm/game_reviews/main/ratings.json';
 
   function closeDownloadModal() {
     downloadModal.classList.remove('open');
@@ -88,7 +88,6 @@
     }
   });
 
-  
   let _dl_lockY = 0;
   function lockBodyScroll() {
     _dl_lockY = window.scrollY || window.pageYOffset;
@@ -112,7 +111,7 @@
     if (filename.startsWith('http')) {
       return filename;
     }
-    
+
     return `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${filename}`;
   }
 
@@ -127,7 +126,7 @@
           finalUrl = `https://drive.google.com/uc?export=download&id=${idMatch[1]}`;
         }
       }
-      
+
       const response = await fetch(finalUrl, { method: 'HEAD' });
       const size = response.headers.get('content-length');
       if (size) {
@@ -150,22 +149,21 @@
         return `https://drive.google.com/uc?export=download&id=${idMatch[1]}`;
       }
     }
-    
+
     if (!url.startsWith('http')) {
       return getGitHubDownloadLink(url, gameId);
     }
-    
+
     return url;
   }
 
-    gameLink.addEventListener('click', async function (e) {
+  gameLink.addEventListener('click', async function (e) {
     e.preventDefault();
 
     const game = window.currentGameData;
 
     if (!game || !game.downloadable) return;
 
-    
     gameLink.classList.add('loading');
 
     const direct = game.downloadLinks?.direct;
@@ -179,8 +177,7 @@
         } else {
           finalUrl = getDirectDownloadLink(direct, gameId);
         }
-        
-        
+
         setTimeout(() => {
           window.open(finalUrl, '_blank');
           gameLink.classList.remove('loading');
@@ -209,14 +206,12 @@
         const directDescription = directOption.querySelector('.download-option-description');
         directDescription.textContent = directSize;
 
-        
         downloadModal.style.display = 'flex';
         downloadModal.setAttribute('aria-hidden', 'false');
         lockBodyScroll();
-        
-        
+
         gameLink.classList.remove('loading');
-        
+
         requestAnimationFrame(() => {
           downloadModal.classList.add('open');
           downloadModalClose.focus();
@@ -227,7 +222,6 @@
       gameLink.classList.remove('loading');
     }
   });
-  
 
   function addAdditionalInfo(game, devsData) {
     if (!game.description || game.description === "") {
@@ -287,75 +281,141 @@
     }
   }
 
+  function renderGameRating(ratingInfo) {
+    const titleEl = document.getElementById('game-title');
+    if (!titleEl) return;
+
+    const old = titleEl.parentNode.querySelector('.game-rating');
+    if (old) old.remove();
+
+    if (!ratingInfo) return;
+
+    const rating = Number(ratingInfo.rating) || 0;
+    const count = Number(ratingInfo.count) || 0;
+    const clamped = Math.max(0, Math.min(5, rating));
+
+    if (count < 3) return;
+
+    const ratingEl = document.createElement('div');
+    ratingEl.classList.add('game-rating');
+    if (count === 0) ratingEl.classList.add('game-rating-empty');
+    ratingEl.title = count > 0
+      ? `Оценка участников нашего Discord-сервера`
+      : 'Игру ещё никто не оценил';
+
+    const starsEl = document.createElement('div');
+    starsEl.classList.add('game-rating-stars');
+
+    for (let i = 1; i <= 5; i++) {
+      const star = document.createElement('i');
+      if (clamped >= i) {
+        star.className = 'fa-solid fa-star';
+      } else if (clamped >= i - 0.5) {
+        star.className = 'fa-solid fa-star-half-stroke';
+      } else {
+        star.className = 'fa-regular fa-star';
+      }
+      starsEl.appendChild(star);
+    }
+
+    ratingEl.appendChild(starsEl);
+
+    const valueEl = document.createElement('span');
+    valueEl.classList.add('game-rating-value');
+    valueEl.textContent = count > 0 ? clamped.toFixed(1) : '—';
+    ratingEl.appendChild(valueEl);
+
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('game-title-wrap');
+    titleEl.parentNode.insertBefore(wrapper, titleEl);
+    wrapper.appendChild(titleEl);
+    wrapper.appendChild(ratingEl);
+
+    titleEl.style.display = 'block';
+  }
+
   fetch('json/games.json')
     .then(res => {
       if (!res.ok) throw new Error('Не удалось загрузить games.json');
       return res.json();
     })
-    .then(data => {
+    .then(async data => {
       const game = data.projects[gameId];
 
       if (!game || !game.visible) {
         document.getElementById('game-title').textContent = 'Игра не найдена или скрыта';
         return;
       }
+
       document.title = data.projects[gameId].name + " " + (data.projects[gameId].status ? data.projects[gameId].status : "");
-      
-      return fetch('json/devs.json')
-        .then(res => {
-          if (!res.ok) throw new Error('Не удалось загрузить devs.json');
-          return res.json();
-        })
-        .then(async devsData => {
-          document.getElementById('game-title').textContent = game.name;
-          
-          if (game.status) {
-            document.getElementById('game-status').textContent = game.status;
+
+      const [devsRes, ratingsRes] = await Promise.all([
+        fetch('json/devs.json'),
+        fetch(RATINGS_URL).catch(() => null)
+      ]);
+
+      if (!devsRes.ok) throw new Error('Не удалось загрузить devs.json');
+      const devsData = await devsRes.json();
+
+      let ratingsData = {};
+      if (ratingsRes && ratingsRes.ok) {
+        try {
+          ratingsData = await ratingsRes.json();
+        } catch (e) {
+          console.warn('Не удалось распарсить ratings.json:', e);
+        }
+      }
+
+      document.getElementById('game-title').textContent = game.name;
+
+      renderGameRating(ratingsData[gameId]);
+
+      if (game.status) {
+        document.getElementById('game-status').textContent = game.status;
+      } else {
+        document.getElementById('game-status').style.display = "none";
+      }
+
+      const poster = document.getElementById('game-poster');
+      const posterPath = `assets/pages/games/${gameId}/poster.png`;
+      poster.style.backgroundImage = `url("${posterPath}")`;
+      applyPosterGradient(posterPath);
+
+      const tagsContainer = document.getElementById('game-tags');
+      tagsContainer.innerHTML = game.tags.map(tag => `<li>${tag}</li>`).join('');
+
+      document.getElementById('game-description').innerHTML = game.description.replace(/<br>/g, '<br style="text-indent: 20px;">');
+
+      const downloadLinks = game.downloadLinks || {};
+
+      if (!game.downloadable || (!downloadLinks.direct && !downloadLinks["minecraft-inside"])) {
+        gameLink.hidden = false;
+        gameLink.textContent = 'недоступно';
+        gameLink.removeAttribute('href');
+        gameLink.removeAttribute('target');
+        gameLink.classList.add('disabled-link');
+        gameLink.onclick = e => e.preventDefault();
+      } else {
+        gameLink.hidden = false;
+        gameLink.href = '#';
+        gameLink.setAttribute('target', '_self');
+
+        if (downloadLinks.direct && !downloadLinks["minecraft-inside"]) {
+          let directUrl = downloadLinks.direct;
+          if (!directUrl.startsWith('http')) {
+            directUrl = getGitHubDownloadLink(downloadLinks.direct, gameId);
           } else {
-            document.getElementById('game-status').style.display = "none";
+            directUrl = getDirectDownloadLink(downloadLinks.direct, gameId);
           }
-
-          const poster = document.getElementById('game-poster');
-          const posterPath = `assets/pages/games/${gameId}/poster.png`;
-          poster.style.backgroundImage = `url("${posterPath}")`;
-          applyPosterGradient(posterPath);
-
-          const tagsContainer = document.getElementById('game-tags');
-          tagsContainer.innerHTML = game.tags.map(tag => `<li>${tag}</li>`).join('');
-
-          document.getElementById('game-description').innerHTML = game.description.replace(/<br>/g, '<br style="text-indent: 20px;">');
-
-          const downloadLinks = game.downloadLinks || {};
-
-          if (!game.downloadable || (!downloadLinks.direct && !downloadLinks["minecraft-inside"])) {
-            gameLink.hidden = false;
-            gameLink.textContent = 'недоступно';
-            gameLink.removeAttribute('href');
-            gameLink.removeAttribute('target');
-            gameLink.classList.add('disabled-link');
-            gameLink.onclick = e => e.preventDefault();
-          } else {
-            gameLink.hidden = false;
-            gameLink.href = '#';
-            gameLink.setAttribute('target', '_self');
-
-            if (downloadLinks.direct && !downloadLinks["minecraft-inside"]) {
-              let directUrl = downloadLinks.direct;
-              if (!directUrl.startsWith('http')) {
-                directUrl = getGitHubDownloadLink(downloadLinks.direct, gameId);
-              } else {
-                directUrl = getDirectDownloadLink(downloadLinks.direct, gameId);
-              }
-              const size = await getFileSize(downloadLinks.direct, gameId);
-              if (size) {
-                gameLink.textContent = `скачать [${size}]`;
-              }
-            }
+          const size = await getFileSize(downloadLinks.direct, gameId);
+          if (size) {
+            gameLink.textContent = `скачать [${size}]`;
           }
+        }
+      }
 
-          addAdditionalInfo(game, devsData);
-          window.currentGameData = game;
-        });
+      addAdditionalInfo(game, devsData);
+      window.currentGameData = game;
     })
     .catch(err => {
       console.error('Ошибка:', err);

@@ -102,13 +102,21 @@ header {
     align-items: center;
 }
 
+.logo-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
 .header-container .christmas-icon {
     width: 60px;
+    height: auto;
     position: absolute;
     z-index: 10;
-    transform: scaleX(-1) rotateZ(-30deg);
-    top: -8px;
-    margin-left: 65px;
+    transform: scaleX(-1) rotateZ(-30deg) translate(50%, -50%);
+    top: 40%;
+    right: -40%;
+    margin: 0;
     transition: all 0.3s ease;
 }
 
@@ -174,8 +182,7 @@ header.scrolled .social-icons a {
 
 header.scrolled .christmas-icon {
     width: 50px;
-    top: 0;
-    margin-left: 60px;
+    transform: scaleX(-1) rotateZ(-30deg) translate(50%, -50%);
 }
 
 .social-icons {
