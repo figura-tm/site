@@ -1,0 +1,341 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Circle-Regular', sans-serif;
+    font-weight: 400;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+b {
+    font-family: 'Circle-Bold';
+}
+
+u {
+    text-decoration: none;
+    border-bottom: var(--text-color) solid 1px;
+    padding-bottom: 2px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.container,
+.header-container,
+.footer-container,
+.footer-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container,
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+main {
+    flex: 1;
+    margin-top: 50px;
+}
+
+.btn {
+    padding: 10px 20px;
+    background: var(--btn-bg);
+    border-radius: var(--border-radius-xl);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--btn-border);
+    transition: all 0.4s ease;
+    z-index: 2;
+}
+
+.btn:hover {
+    background: var(--btn-hover-bg);
+    border-color: var(--btn-hover-border);
+}
+
+.btn i {
+    font-size: 12px;
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.btn:hover i {
+    transform: translateX(4px);
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 79px;
+    z-index: 1000;
+    backdrop-filter: blur(50px);
+    background-color: transparent;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.logo-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.header-container .christmas-icon {
+    width: 60px;
+    height: auto;
+    position: absolute;
+    z-index: 10;
+    transform: scaleX(-1) rotateZ(-30deg) translate(50%, -50%);
+    top: 40%;
+    right: -40%;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 60px;
+    margin-right: 60px;
+}
+
+.nav-links li a {
+    font-size: 21px;
+    transition: all 0.3s ease;
+}
+
+.nav-links li.has-dropdown {
+    position: relative;
+}
+
+.games-dropdown {
+    position: absolute;
+    top: 100%;
+    transform: translateX(-70px);
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius-sm);
+    border: 1px solid #383838;
+    padding: 15px 0;
+    margin-top: 5px;
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.nav-links li:hover .games-dropdown {
+    opacity: 1;
+    visibility: visible;
+}
+
+.games-dropdown a {
+    display: block;
+    padding: 8px 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+.games-dropdown a:hover {
+    background-color: var(--light-bg-color);
+}
+
+header.scrolled .nav-links li a,
+header.scrolled .social-icons a {
+    font-size: 19px;
+}
+
+header.scrolled .christmas-icon {
+    width: 50px;
+    transform: scaleX(-1) rotateZ(-30deg) translate(50%, -50%);
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons a {
+    font-size: 20px;
+    opacity: 0.5;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.burger-menu {
+    display: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.burger-icon {
+    width: 30px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.burger-icon span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #FFF;
+    transition: all 0.3s ease;
+}
+
+footer {
+    color: #FFF;
+    padding: 60px 0;
+    margin-top: auto;
+}
+
+.footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.footer-logo img {
+    width: 35px;
+    height: auto;
+    transition: opacity 0.3s ease;
+}
+
+.footer-logo img:hover {
+    opacity: 0.8;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-links a {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-social {
+    display: flex;
+    gap: 30px;
+}
+
+.footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.no-select,
+.no-select * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+@keyframes pulseScale {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: 0.95; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes subtleShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-1px); }
+    75% { transform: translateX(1px); }
+}
+
+.last-10-seconds .timer-value {
+    animation: pulseScale 0.4s infinite, subtleShake 0.1s infinite;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.game.disappearing {
+    opacity: 1;
+    transition: none;
+    animation: fadeToShadow 0.9s forwards;
+    pointer-events: none;
+}
+
+@keyframes fadeToShadow {
+    0% {
+        opacity: 1;
+        filter: blur(0) brightness(1);
+        transform: scale(1);
+    }
+    30% {
+        filter: brightness(0.9) saturate(0.9);
+    }
+    60% {
+        opacity: 0.7;
+        filter: blur(1px) brightness(0.8) saturate(0.7);
+        transform: scale(0.99);
+    }
+    100% {
+        opacity: 0;
+        filter: blur(2px) brightness(0.6) saturate(0.5);
+        transform: scale(0.97);
+    }
+}

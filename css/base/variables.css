@@ -1,0 +1,26 @@
+:root {
+    --text-color: #fff;
+    --bg-color: #04040a;
+    --light-bg-color: #1F232B;
+    --header-bg-color: #1A1D24;
+    --accent-color: #d43737;
+    --accent-hover: #f0d36e;
+    --card-bg: #121212;
+    --text-secondary: #b3b3b3;
+    --link-color: #51abff;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --overlay-bg: rgba(0, 0, 0, 0.9);
+    --overlay-bg-light: rgba(0, 0, 0, 0.5);
+    --btn-bg: rgba(0, 0, 0, 0.7);
+    --btn-border: rgba(255, 255, 255, 0.15);
+    --btn-hover-bg: rgba(255, 255, 255, 0.1);
+    --btn-hover-border: rgba(255, 255, 255, 0.3);
+    --modal-bg: rgba(0, 0, 0, 0.6);
+    --modal-blur: blur(10px);
+
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 20px;
+    --border-radius-xl: 30px;
+    
+}

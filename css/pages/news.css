@@ -1,0 +1,44 @@
+body {
+  margin-top: 70px;
+}
+
+.news-page {
+  background: transparent;
+}
+
+.news-featured-section {
+  margin-top: 0;
+  background: transparent;
+  padding-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .news-page {
+    margin-top: 24px;
+  }
+
+  body {
+    background:
+      radial-gradient(
+        ellipse 100% 240px at 50% 0%,
+        rgba(var(--game-poster-average-color), 0.3) 0%,
+        transparent 100%
+      ),
+      var(--bg-color);
+  }
+
+  .news-page,
+  .news-featured-section {
+    background: transparent;
+  }
+
+  .news-featured-section {
+    padding-top: 18px;
+    padding-bottom: 16px;
+  }
+
+  .news-grid {
+    gap: 12px;
+  }
+}
+

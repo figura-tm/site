@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figura Team</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous">
+  <link rel="icon" href="assets/images/logo_icon.svg">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/fonts.css">
+  <link rel="stylesheet" href="css/base/animations.css">
+  <link rel="stylesheet" href="css/base/main.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/preloader.css">
+  <link rel="stylesheet" href="css/pages/game-single.css">
+  <link rel="stylesheet" href="css/components/news-card.css">
+  <link rel="stylesheet" href="css/components/video-player.css">
+  <link rel="stylesheet" href="css/components/news-post.css">
+  <link rel="stylesheet" href="css/components/screenshots.css">
+  <link rel="stylesheet" href="css/components/featuredTrailer.css">
+  <link rel="stylesheet" href="css/components/modal-close.css">
+</head>
+<body>
+  <div id="preloader-container" class="preloader"></div>
+  <header id="header-container"></header>
+
+  <main>
+    <section class="games-section">
+      <div class="our-games">
+        <div class="game" id="game-container">
+          <div class="main-container">
+            <div class="game-container">
+              <div class="game-content">
+                <div class="game-info">
+                  <div class="title-container">
+                    <h2 id="game-title"></h2>
+                    <span class="status" id="game-status"></span>
+                  </div>
+                  <ul class="tags" id="game-tags"></ul>
+                  <div class="right-part">
+                    <p class="description" id="game-description"></p>
+                    <a href="#" id="game-link" class="game-link no-select" target="_blank" hidden>скачать</a>
+                  </div>
+                </div>
+                <div class="game-poster">
+                  <div class="poster" id="game-poster"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screenshots-section full-width empty no-select" id="screenshots-section" style="display: none;">
+      <div class="screenshots-slider-container full" id="screenshots-slider-container">
+        <button class="slider-btn prev-btn" id="prev-screenshot"><i class="fa-solid fa-caret-left"></i></button>
+        <div class="screenshots-slider" id="screenshots-slider"></div>
+        <button class="slider-btn next-btn" id="next-screenshot"><i class="fa-solid fa-caret-right"></i></button>
+        <div class="mobile-tap-hint"><i class="fa-solid fa-hand-pointer"></i></div>
+      </div>
+    </section>
+
+    <div class="modal no-select" id="screenshot-modal">
+      <span class="modal-close" id="modal-close">&times;</span>
+      <button class="modal-nav prev-modal" id="prev-modal"><i class="fa-solid fa-caret-left"></i></button>
+      <img class="modal-content" id="modal-img" alt="Скриншот">
+      <button class="modal-nav next-modal" id="next-modal"><i class="fa-solid fa-caret-right"></i></button>
+      <div class="modal-counter" id="modal-counter"></div>
+      <div class="modal-thumbnails-container">
+        <div class="modal-thumbnails-slider" id="modal-screenshots-slider"></div>
+      </div>
+    </div>
+
+    <section class="trailers-section full-width" id="trailers-section" style="display: none;">
+      <!-- <h3 class="section-title">Трейлеры</h3> -->
+      <div id="featuredTrailersContainer"></div>
+    </section>
+
+    <section class="game-news-section is-collapsed" id="game-news-section" hidden>
+      <h3 class="section-title">
+        <button class="game-news-toggle" id="game-news-toggle" type="button" aria-expanded="false" aria-controls="game-news-container">
+          <span>Активности</span>
+          <i class="fa-solid fa-caret-down games-arrow" aria-hidden="true"></i>
+        </button>
+      </h3>
+      <div class="news-list-container">
+        <div class="news-grid" id="game-news-container"></div>
+      </div>
+    </section>
+
+    <div class="modal no-select" id="update-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="update-modal-title">
+      <button class="modal-close" id="update-modal-close" type="button" aria-label="Закрыть">&times;</button>
+      <div class="modal-content-container" id="update-modal-content"></div>
+    </div>
+
+    <div id="video-player-container"></div>
+  </main>
+
+  <footer id="footer-container"></footer>
+
+  <div class="download-modal no-select" id="download-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="download-modal-title">
+    <div class="download-modal-content" role="document">
+      <button class="download-modal-close" id="download-modal-close" type="button" aria-label="Закрыть">&times;</button>
+      <h3 id="download-modal-title">Выберите способ скачивания</h3>
+      <div class="download-options">
+        <a href="#" id="direct-option" class="download-option-link" target="_blank">
+          <div class="download-option">
+            <i class="fa-solid fa-download download-icon download-icon-font" aria-hidden="true"></i>
+            <div class="download-option-copy">
+              <span class="download-btn">прямое</span>
+              <span class="download-option-description">Скачать файл напрямую</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" id="minecraft-inside-option" class="download-option-link" target="_blank">
+          <div class="download-option">
+            <img src="assets/images/minecraft-inside_icon.svg" alt="" class="download-icon">
+            <div class="download-option-copy">
+              <span class="download-btn">minecraft-inside</span>
+              <span class="download-option-description">Открыть на Minecraft-inside</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main/burger_menu.js" defer></script>
+  <script src="js/main/games_dropdown.js" defer></script>
+  <script src="js/main/components_loader.js" defer></script>
+  <script src="js/main/header_scroll.js" defer></script>
+  <script src="js/main/animations.js" defer></script>
+  <script src="js/main/preloader.js" defer></script>
+  <script type="module">
+    import './js/main/main.js';
+  </script>
+  <script src="js/pages/game-single/loadGameInfo.js" defer></script>
+  <script src="js/main/loadScreenshots.js" defer></script>
+  <script src="js/main/loadVideos.js" defer></script>
+  <script src="js/main/video-player.js" defer></script>
+  <script src="js/pages/game-single/loadMusic.js" defer></script>
+  <script type="module" src="js/pages/game-single/loadUpdates.js"></script>
+</body>
+</html>

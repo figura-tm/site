@@ -1,0 +1,241 @@
+﻿{
+  "projects": {
+    "gray": {
+      "name": "Gray",
+      "dev": [
+        "figura"
+      ],
+      "status": null,
+      "players": "1 игрок",
+      "version": "1.12.2 Forge",
+      "releaseDate": "27.12.2026",
+      "revealDate": "21.01.2026 20:09",
+      "description": "",
+      "downloadable": false,
+      "downloadLinks": {
+        "direct": "christmas_helpers.zip",
+        "minecraft-inside": "https://minecraft-inside.ru/190317/"
+      },
+      "visible": false,
+      "tags": [
+        "одиночная",
+        "аркада",
+        "сюжет",
+        "хоррор"
+      ],
+      "screens": [
+        "1.png",
+        "2.png",
+        "3.png"
+      ],
+      "indexPage": {
+        "backgroundPath": "assets/pages/games/gray/banners/background.png",
+        "opacity": 1
+      },
+      "trailers": [
+        {
+          "file": "s.mp4",
+          "preview": "s.png",
+          "title": "Gray - Gameplay Trailer",
+          "date": "2026-12-13",
+          "addToSinglePage": true,
+          "addToTrailersPage": false
+        }
+      ],
+      "activities": [
+        {
+          "isFeature": true,
+          "date": "11.12.2025",
+          "title": "Об игре",
+          "cover": "new2.png",
+          "blocks": [
+            {
+              "type": "title",
+              "content": "Тут всё о Грени"
+            },
+            {
+              "type": "text",
+              "content": "Вот локация чёрная есть"
+            },
+            {
+              "type": "imgs",
+              "content": ["2026-12-11_01.18.16.png"]
+            },
+            {
+              "type": "text",
+              "content": "\nЕщё есть вот такое ЧУЧЕЛО"
+            },
+            {
+              "type": "imgs",
+              "content": ["2026-12-11_01.19.43.png", "2026-12-11_01.20.25.png"]
+            },
+            {
+              "type": "video",
+              "content": "s.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    "ch": {
+      "name": "Christmas Helpers",
+      "dev": [
+        "figura"
+      ],
+      "status": null,
+      "players": "до 3",
+      "version": "1.12.2 Forge",
+      "releaseDate": "17.01.2026",
+      "revealDate": "21.01.2026 20:09",
+      "description": "Помогайте Санте исполнить детские мечты в рождественскую ночь: читайте письма, собирайте игрушки, не дайте духу Рождества уйти!",
+      "downloadable": true,
+      "downloadLinks": {
+        "direct": "christmas_helpers.zip",
+        "minecraft-inside": "https://minecraft-inside.ru/190317/"
+      },
+      "visible": true,
+      "tags": [
+        "кооператив",
+        "одиночная",
+        "аркада"
+      ],
+      "screens": [
+        "0.png",
+        "1.png",
+        "2.png",
+        "3.png",
+        "4.png",
+        "5.png"
+      ],
+      "music": [
+        {
+          "name": "Музыка из Christmas Helpers",
+          "cover": "cover.png",
+          "tracks": [
+            {
+              "file": "1.mp3",
+              "title": "rofoshristo - Chilblain"
+            },
+            {
+              "file": "2.mp3",
+              "title": "rofoshristo - Frozen"
+            },
+            {
+              "file": "3.mp3",
+              "title": "rofoshristo - Snowfall"
+            }
+          ]
+        }
+      ],
+      "trailers": [
+        {
+          "file": "s.mp4",
+          "preview": "s.jpg",
+          "title": "SHADOWS - Cinematic Game Trailer",
+          "date": "2026-05-31",
+          "addToSinglePage": false,
+          "addToTrailersPage": false
+        }
+      ],
+      "indexPage": {
+        "backgroundPath": "assets/pages/games/ch/screenshots/5.png",
+        "opacity": 0.5
+      },
+      "activities": [
+        {
+          "isFeature": false,
+          "date": "24.01.2026",
+          "title": "v0.2 - «Живые краски»",
+          "cover": "0.2.png",
+          "blocks": [
+            {
+              "type": "lable",
+              "content": "Исправления:"
+            },
+            {
+              "type": "list",
+              "content": [
+                "Исправили подсчёт итогов игры",
+                "Исправили формы прилагательных в русских письмах"
+              ]
+            },
+            {
+              "type": "lable",
+              "content": "Добавления:"
+            },
+            {
+              "type": "list",
+              "content": [
+                "Английский язык в письмах",
+                "Смена языка на русский и английский",
+                "Смешивание цветов в верстаке",
+                "Отображение крафта справа сверху",
+                "Кое-что ещё..."
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Следите за новыми проектами в нашем **![телеграм-канале, https://t.me/figura_team]**!"
+            }
+          ]
+        },
+        {
+          "isFeature": false,
+          "date": "27.05.2026",
+          "title": "v0.3 - Небольшое обновление",
+          "cover": "",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Спустя долгое время мы решили сделать небольшое обновление для Christmas Helpers"
+            },
+            {
+              "type": "lable",
+              "content": "Исправления:"
+            },
+            {
+              "type": "list",
+              "content": [
+                "Исправлено отображение снега за окном",
+                "Исправлено отображение предметов",
+                "Громкость музыки можно настроить в меню паузы"
+              ]
+            },
+            {
+              "type": "lable",
+              "content": "Добавления:"
+            },
+            {
+              "type": "list",
+              "content": [
+                "Больше звуков",
+                "Больше подсказок",
+                "Больше декора за окном",
+                "1 новый рецепт игрушки",
+                "Размер подвала меняется случайно",
+                "Теперь в лобби отображается ваш рекорд",
+                "Ребёнок в письме может попросить ещё кое-что",
+                "Рецепты игрушек постепенно усложняются",
+                "Если вы упали с ведром с краской в руках, то краска разольётся",
+                "Теперь с определённым шансом вёдра с красками на складе не будут заспавнены, и как решать эту проблему, вам нужно будет догадаться"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Также обновление позже можно будет скачать и на **![Minecraft Inside,https://minecraft-inside.ru/190317/]**\n\nПриятной игры🤗"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "tags": [
+    "хоррор",
+    "кооператив",
+    "одиночная",
+    "атмосферная",
+    "сюжетная",
+    "аркада",
+    "симулятор"
+  ]
+}

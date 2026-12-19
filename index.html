@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figura Team</title>
+    <link rel="stylesheet" href="css/base/reset.css">
+    <link rel="stylesheet" href="css/base/variables.css">
+    <link rel="stylesheet" href="css/base/fonts.css">
+    <link rel="stylesheet" href="css/base/animations.css">
+    <link rel="stylesheet" href="css/base/main.css">
+    <link rel="stylesheet" href="css/components/header.css">
+    <link rel="stylesheet" href="css/components/footer.css">
+    <link rel="stylesheet" href="css/components/preloader.css">
+    <link rel="stylesheet" href="css/components/our-games.css">
+    <link rel="stylesheet" href="css/pages/index.css">
+    <link rel="stylesheet" href="css/components/news-card.css">
+    <link rel="stylesheet" href="css/components/modal-close.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css ">
+    <link rel="icon" href="assets/images/logo_icon.svg">
+</head>
+<body>
+    <div id="preloader-container" class="preloader"></div>
+    <header id="header-container"></header>
+
+    <main>
+        <section class="banner-section">
+            <div class="banner-container">
+                <div class="banner-wrapper">
+                </div>
+                <div class="overlay"></div>
+                <img src="assets/images/logo_icon.svg" alt="logo" class="banner-logo">
+                <div class="scroll-hint">
+                    <div class="arrow"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section no-select">
+            <div class="content-row">
+                <article class="content-card games-card">
+                    <a href="#our-games" class="card-link">
+                        <div class="card-image-wrapper">
+                            <img src="assets/pages/index/cards/games.png" alt="our Games">
+                            <div class="text-overlay">
+                                <h3>Игры</h3>
+                                <p>Ознакомьтесь с нашими проектами</p>
+                            </div>
+                        </div>
+                        <div class="card-action btn">
+                            <span>Подробнее</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </article>
+                
+                <article class="content-card trailers-card">
+                    <a href="trailers.html" class="card-link">
+                        <div class="card-image-wrapper">
+                            <div class="text-overlay">
+                                <h3>Трейлеры</h3>
+                                <p>Погрузитесь в мир наших игр</p>
+                            </div>
+                        </div>
+                        <div class="card-action btn">
+                            <span>Смотреть</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section class="last-action-section no-select" id="last-new">
+            <div id="last-new-container"></div>
+        </section>
+
+        <section class="games-section" id="our-games">
+            <h2 class="header-games">Наши игры</h2>
+            <div class="our-games"></div>
+        </section>
+        
+        <section class="ms-section no-select">
+            <div class="ms-container game">
+                <div class="ms-wrapper">
+                    <img class="ms-content" src="assets/images/figura_mascot.png">
+
+                    <div class="many-btns">
+                        
+                        <a href="trailers.html" class="game-link">трейлеры</a>
+                        <a href="news.html" class="game-link">новости</a>
+                        <a href="dev-single.html?id=figura" class="game-link about-studio">о нас</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer id="footer-container"></footer>
+
+    <script src="js/main/burger_menu.js" defer></script>
+    <script src="js/main/games_dropdown.js" defer></script>
+    <script src="js/main/components_loader.js" defer></script>
+    <script src="js/main/header_scroll.js" defer></script>
+    <script src="js/main/animations.js" defer></script>
+    <script src="js/main/preloader.js" defer></script>
+    <script type="module">
+        import './js/main/main.js';
+    </script>
+
+
+    <script src="js/main/loadGames.js" defer></script>
+    <script src="js/main/CardBackground.js" defer></script>
+    <script src="js/pages/index/setBanner.js" defer></script>
+    <script type="module">
+        import { loadLatestNews } from './js/pages/index/lastNews.js';
+        document.addEventListener('DOMContentLoaded', loadLatestNews);
+    </script>
+
+
+</body>
+</html>

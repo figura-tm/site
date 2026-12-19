@@ -1,0 +1,288 @@
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 79px;
+    z-index: 1000;
+    backdrop-filter: blur(50px);
+    background-color: transparent;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.header-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+header .logo {
+    height: 3.5cap;
+    width: auto;
+    animation: bounceIn 2s ease-in-out;
+    transition: height 0.3s ease;
+}
+
+header.scrolled {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+header.scrolled .logo {
+    height: 3cap;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 60px;
+    margin-right: 60px;
+}
+
+.nav-links .games-arrow {
+    font-size: 1cap;
+    margin-left: 7px;
+    transition: transform 0.3s ease;
+}
+
+.nav-links li a {
+    font-size: 21px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-links li.has-dropdown {
+    position: relative;
+}
+
+.games-dropdown {
+    position: absolute;
+    top: 100%;
+    transform: translateX(-70px);
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius-sm);
+    padding: 15px 0;
+    margin-top: 5px;
+    min-width: 230px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.has-dropdown:hover .games-dropdown {
+    opacity: 1;
+    visibility: visible;
+}
+
+.has-dropdown.active .games-dropdown {
+    opacity: 1;
+    visibility: visible;
+}
+
+.games-dropdown a {
+    display: block;
+    padding: 8px 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.games-dropdown a:hover {
+    background-color: var(--light-bg-color);
+}
+
+header.scrolled .nav-links li a {
+    font-size: 19px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons a {
+    font-size: 20px;
+    opacity: 0.5;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+}
+
+header.scrolled .social-icons a {
+    font-size: 18px;
+}
+
+.social-icons a:hover {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.burger-menu {
+    display: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.burger-icon {
+    width: 30px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.burger-icon span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #FFF;
+    transition: all 0.3s ease;
+}
+
+.burger-icon.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.burger-icon.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-icon.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.has-dropdown.active .games-arrow {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 992px) {
+    .burger-menu {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 65%;
+        max-width: 400px;
+        height: 100vh;
+        background-color: var(--bg-color);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.3s ease;
+        padding: 20px;
+        z-index: 1000;
+    }
+
+    .nav-menu.active {
+        right: 0;
+        backdrop-filter: blur(10px);
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+        margin-right: 0;
+        margin-bottom: 40px;
+        gap: 15px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links li a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        border-radius: var(--border-radius-sm);
+        transition: background-color 0.2s;
+    }
+
+    .nav-links li.has-dropdown .arrow {
+        display: inline-block;
+        margin-left: 8px;
+        width: 12px;
+        height: 7px;
+        background-color: currentColor;
+        clip-path: path('M0,7 C2,2 10,2 12,7 L0,7');
+        transition: transform 0.3s ease;
+        transform-origin: center;
+    }
+
+    .nav-links li.has-dropdown.active .arrow {
+        transform: rotate(180deg);
+    }
+
+    .games-dropdown {
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        width: 100%;
+        background-color: var(--bg-color);
+        border-radius: var(--border-radius-sm);
+        padding: 15px 0;
+        margin-top: 5px;
+        min-width: 200px;
+        opacity: 1;
+        visibility: visible;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-links li .games-dropdown a {
+        display: block;
+        padding: 10px 20px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 18px;
+        border-radius: 0;
+        transition: background-color 0.2s;
+    }
+
+    .games-dropdown a:hover {
+        background-color: var(--light-bg-color);
+    }
+
+    .has-dropdown:not(.active) .games-dropdown {
+        display: none;
+    }
+
+    .social-icons {
+        margin-top: 40px;
+        position: relative;
+        z-index: 0;
+    }
+
+    .christmas-icon {
+        width: 45px;
+        transform: scaleX(-1) rotateZ(-30deg) translate(50%, -50%);
+    }
+}
+
+@media (max-width: 480px) {
+    .christmas-icon {
+        width: 35px;
+        transform: scaleX(-1) rotateZ(-30deg) translate(50%, -50%);
+    }
+}

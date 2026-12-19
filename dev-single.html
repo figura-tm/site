@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Разработчик</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="assets/images/logo_icon.svg">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/fonts.css">
+  <link rel="stylesheet" href="css/base/animations.css">
+  <link rel="stylesheet" href="css/base/main.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/preloader.css">
+  <link rel="stylesheet" href="css/components/our-games.css">
+  <link rel="stylesheet" href="css/pages/dev-single.css">
+  <link rel="stylesheet" href="css/components/screenshots.css">
+  <link rel="stylesheet" href="css/components/modal-close.css">
+</head>
+<body>
+  <div id="preloader-container" class="preloader"></div>
+  <header id="header-container"></header>
+
+  <main>
+    <section class="dev-banner" id="dev-banner"></section>
+
+    <div class="dev-header-overlay no-select">
+      <div class="dev-header-team">
+        <div class="dev-header-content no-select" id="dev-header-content">
+          <div class="dev-header-text">
+            <h1 id="dev-name"></h1>
+            <img id="dev-logo" class="dev-logo" src="" alt="Логотип">
+          </div>
+          <i class="fa-solid fa-caret-down team-toggle-icon" aria-hidden="true"></i>
+        </div>
+        <div class="team-members-panel no-select" id="team-members" aria-hidden="true"></div>
+      </div>
+      <div class="dev-contact-icons" id="dev-contacts"></div>
+    </div>
+
+    <section class="dev-description-section">
+      <div class="container">
+        <p class="description" id="dev-description"></p>
+      </div>
+    </section>
+
+    <section class="screenshots-section full-width empty no-select" id="screenshots-section" style="display: none;">
+      <div class="screenshots-slider-container full" id="screenshots-slider-container">
+        <button class="slider-btn prev-btn" id="prev-screenshot"><i class="fa-solid fa-caret-left"></i></button>
+        <div class="screenshots-slider" id="screenshots-slider"></div>
+        <button class="slider-btn next-btn" id="next-screenshot"><i class="fa-solid fa-caret-right"></i></button>
+        <div class="mobile-tap-hint"><i class="fa-solid fa-hand-pointer"></i></div>
+      </div>
+    </section>
+
+    <div class="modal no-select" id="screenshot-modal" role="dialog" aria-modal="true" aria-label="Просмотр скриншотов">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Закрыть просмотр">&times;</button>
+      <button class="modal-nav prev-modal" id="prev-modal" type="button" aria-label="Предыдущий скриншот"><i class="fa-solid fa-caret-left"></i></button>
+      <img class="modal-content" id="modal-img" alt="Скриншот">
+      <button class="modal-nav next-modal" id="next-modal" type="button" aria-label="Следующий скриншот"><i class="fa-solid fa-caret-right"></i></button>
+      <div class="modal-counter" id="modal-counter" aria-live="polite"></div>
+      <div class="modal-thumbnails-container">
+        <div class="modal-thumbnails-slider" id="modal-screenshots-slider"></div>
+      </div>
+    </div>
+  </main>
+
+  <section class="games-section" id="our-games">
+    <h2 class="header-games" id="header-games">Наши игры</h2>
+    <div class="our-games"></div>
+  </section>
+
+  <footer id="footer-container"></footer>
+
+  <script src="js/main/burger_menu.js" defer></script>
+  <script src="js/main/games_dropdown.js" defer></script>
+  <script src="js/main/components_loader.js" defer></script>
+  <script src="js/main/header_scroll.js" defer></script>
+  <script src="js/main/animations.js" defer></script>
+  <script src="js/main/preloader.js" defer></script>
+  <script type="module">import './js/main/main.js';</script>
+  <script src="js/pages/dev-single/loadDevInfo.js" defer></script>
+  <script src="js/main/loadScreenshots.js" defer></script>
+  <script src="js/main/loadGames.js" defer></script>
+</body>
+</html>
